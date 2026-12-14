@@ -67,11 +67,12 @@
           <a class="btn black" href="https://github.com/apreezofficial/dirty-type">Meet Dirty Type →</a>
           <a class="btn line" href="apps.html">All apps</a>
         </div>
-        <div class="seasons" role="group" aria-label="Hero scene">
-        <button type="button" data-season="winter" aria-pressed="false" aria-label="Winter scene" title="Winter">❄️</button>
-        <button type="button" data-season="summer" aria-pressed="false" aria-label="Summer scene" title="Summer">☀️</button>
-        <button type="button" data-season="night" aria-pressed="false" aria-label="Night scene" title="Night">🌙</button>
-      </div>
+        <div class="seasons" role="group" aria-label="Hero scene" data-pos="1">
+          <i class="knob" aria-hidden="true"><b></b></i>
+          <button type="button" data-season="winter" aria-pressed="false" aria-label="Winter scene"><span class="ico">❄️</span><span class="lbl">Winter</span></button>
+          <button type="button" data-season="summer" aria-pressed="false" aria-label="Summer scene"><span class="ico">☀️</span><span class="lbl">Summer</span></button>
+          <button type="button" data-season="night" aria-pressed="false" aria-label="Night scene"><span class="ico">🌙</span><span class="lbl">Night</span></button>
+        </div>
       </div>
 
       <div class="scene" aria-hidden="true">
@@ -254,6 +255,9 @@
         ['winter', 'night'].forEach(function (t) { hero.classList.remove('theme-' + t); });
         if (season === 'winter' || season === 'night') hero.classList.add('theme-' + season);
         btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.season === season)); });
+        var pos = { winter: 0, summer: 1, night: 2 }[season];
+        var box = hero.querySelector('.seasons'); if (box) box.setAttribute('data-pos', String(pos));
+        if (!reduce && box) { var k = box.querySelector('.knob'); k.classList.remove('squish'); void k.offsetWidth; k.classList.add('squish'); }
         fx.innerHTML = '';
         if (reduce) return;
         if (season === 'winter') snow(); else if (season === 'night') stars();
