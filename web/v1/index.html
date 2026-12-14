@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>apkids · Fun apps for kids</title>
+  <style>
+    :root {
+      --lime: #c9e83a; --sky: #6cc2f2; --coral: #ff8f73; --sun: #ffd24a;
+      --lilac: #b79cf5; --mint: #7fe0b8; --pink: #ff8fc4; --ink: #10351f; --cream: #fff9e8;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; font-family: "Trebuchet MS", "Comic Sans MS", system-ui, sans-serif; color: var(--ink); }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,.55) 0 60px, transparent 61px),
+        radial-gradient(circle at 88% 12%, rgba(255,255,255,.45) 0 46px, transparent 47px),
+        linear-gradient(180deg, #7fd3ff 0%, #bfeaff 45%, #e9ffd1 46%, #9be36b 100%);
+      overflow-x: hidden;
+    }
+    .bunting { display: flex; justify-content: center; gap: 6px; padding-top: 8px; }
+    .bunting span { width: 0; height: 0; border-left: 18px solid transparent; border-right: 18px solid transparent; border-top: 28px solid; }
+    header { text-align: center; padding: 28px 20px 8px; }
+    .logo {
+      display: inline-grid; place-items: center; width: 110px; height: 110px; border-radius: 30px;
+      background: var(--sun); box-shadow: 0 9px 0 #d9a414, 0 16px 30px rgba(0,0,0,.18);
+      font-size: 54px; transform: rotate(-6deg); animation: bob 3s ease-in-out infinite;
+    }
+    h1 { font-size: clamp(44px, 8vw, 84px); margin: 14px 0 4px; letter-spacing: -1px; color: #fff; text-shadow: 0 5px 0 #2d8a4a, 0 10px 22px rgba(0,0,0,.2); }
+    .tag { font-size: clamp(18px, 2.4vw, 24px); font-weight: 700; color: var(--ink); background: #fff; display: inline-block; padding: 8px 20px; border-radius: 999px; box-shadow: 0 5px 0 rgba(16,53,31,.25); }
+    main { max-width: 1060px; margin: 26px auto 60px; padding: 0 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 26px; }
+    .card {
+      position: relative; border-radius: 34px; padding: 26px 24px 24px; color: var(--ink);
+      background: var(--c); box-shadow: 0 10px 0 rgba(16,53,31,.25), 0 18px 34px rgba(0,0,0,.16);
+      text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; display: flex; flex-direction: column; min-height: 320px;
+    }
+    .card:hover, .card:focus-visible { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 16px 0 rgba(16,53,31,.25), 0 24px 40px rgba(0,0,0,.2); outline: none; }
+    .card:active { transform: translateY(4px); box-shadow: 0 5px 0 rgba(16,53,31,.25); }
+    .badge { position: absolute; top: -14px; right: 18px; background: #fff; border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 13px; box-shadow: 0 4px 0 rgba(16,53,31,.2); }
+    .icon { width: 96px; height: 96px; border-radius: 26px; display: grid; place-items: center; font-size: 50px; background: rgba(255,255,255,.7); margin-bottom: 14px; }
+    .card h2 { font-size: 32px; margin: 0 0 8px; line-height: 1.05; }
+    .card p { font-size: 17px; line-height: 1.45; margin: 0 0 16px; font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .chip { background: rgba(255,255,255,.75); border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: 13px; }
+    .cta { margin-top: 16px; align-self: flex-start; background: var(--ink); color: var(--lime); padding: 11px 20px; border-radius: 999px; font-weight: 800; font-size: 16px; }
+    .coming { opacity: .92; }
+    .coming .cta { background: rgba(16,53,31,.2); color: var(--ink); }
+    footer { text-align: center; margin-top: 40px; font-weight: 700; color: #fff; text-shadow: 0 3px 0 #2d8a4a; }
+    @keyframes bob { 0%,100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(4deg) translateY(-8px); } }
+    @media (prefers-reduced-motion: reduce) { .logo { animation: none; } .card { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="bunting" aria-hidden="true">
+    <span style="border-top-color:#ff8f73"></span><span style="border-top-color:#ffd24a"></span><span style="border-top-color:#c9e83a"></span>
+    <span style="border-top-color:#6cc2f2"></span><span style="border-top-color:#b79cf5"></span><span style="border-top-color:#ff8fc4"></span>
+  </div>
+  <header>
+    <div class="logo" aria-hidden="true">⌨️</div>
+    <h1>apkids</h1>
+    <div class="tag">Fun apps that make learning a party! 🎉</div>
+  </header>
+
+  <main>
+    <section class="grid" aria-label="Our apps">
+      <a class="card" style="--c: var(--lime)" href="https://github.com/apreezofficial/apkids/tree/main/dirty-type">
+        <span class="badge">NEW! ⭐</span>
+        <div class="icon" aria-hidden="true">🍬</div>
+        <h2>Dirty Type</h2>
+        <p>Learn to type with fun lessons, speedy games and yummy candy rewards!</p>
+        <div class="chips"><span class="chip">🐑 Woolly</span><span class="chip">🎮 2 games</span><span class="chip">🏅 Stickers</span></div>
+        <span class="cta">Let's play →</span>
+      </a>
+
+      <div class="card coming" style="--c: var(--sky)" aria-disabled="true">
+        <span class="badge">SOON 🚀</span>
+        <div class="icon" aria-hidden="true">🔢</div>
+        <h2>Number Ninja</h2>
+        <p>Quick maths, big laughs. Slice the right answer before it floats away!</p>
+        <div class="chips"><span class="chip">➕ Adding</span><span class="chip">✖️ Times</span></div>
+        <span class="cta">Coming soon</span>
+      </div>
+
+      <div class="card coming" style="--c: var(--coral)" aria-disabled="true">
+        <span class="badge">SOON 🎨</span>
+        <div class="icon" aria-hidden="true">🌈</div>
+        <h2>Colour Quest</h2>
+        <p>Explore the meadow, mix colours and unlock your own pixel world.</p>
+        <div class="chips"><span class="chip">🖌️ Create</span><span class="chip">🗺️ Explore</span></div>
+        <span class="cta">Coming soon</span>
+      </div>
+
+      <div class="card coming" style="--c: var(--lilac)" aria-disabled="true">
+        <span class="badge">SOON 📚</span>
+        <div class="icon" aria-hidden="true">📖</div>
+        <h2>Word Wizard</h2>
+        <p>Cast spells with new words, then read them out loud with your friends!</p>
+        <div class="chips"><span class="chip">🔤 Spelling</span><span class="chip">🗣️ Read aloud</span></div>
+        <span class="cta">Coming soon</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>Made with ❤️ for little heroes everywhere</footer>
+</body>
+</html>
