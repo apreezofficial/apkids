@@ -6,6 +6,7 @@
   <title>apkids · apps from someone who was once a kid</title>
   <meta name="description" content="A little collection of kids' apps, built one at a time. The first one is Dirty Type.">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpolygon points=%2220.00%2C6.00 24.35%2C15.01 34.27%2C16.36 27.04%2C23.29 28.82%2C33.14 20.00%2C28.40 11.18%2C33.14 12.96%2C23.29 5.73%2C16.36 15.65%2C15.01%22 fill=%22%23ffd24a%22 stroke=%22%23ffd24a%22 stroke-width=%226%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2216%22 cy=%2220%22 r=%222%22 fill=%22%233d1406%22/%3E%3Ccircle cx=%2224%22 cy=%2220%22 r=%222%22 fill=%22%233d1406%22/%3E%3Cpath d=%22M15.2 24.4 Q20 29 24.8 24.4%22 fill=%22none%22 stroke=%22%233d1406%22 stroke-width=%222.2%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -225,6 +226,57 @@
       var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { play(); seen.disconnect(); } }); }, { threshold: .6 });
       seen.observe(box);
       box.querySelector('.mama').addEventListener('click', play);
+    })();
+    // the headline types itself out, like a typewriter
+    (function () {
+      var h1 = document.getElementById('hero-title'); if (!h1) return;
+      h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var chars = [], lastWord = '';
+      function wrap(node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+          if (n.nodeType === 1) { wrap(n); return; }
+          if (n.nodeType !== 3) return;
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              var sp = document.createElement('span'); sp.className = 'sp'; sp.textContent = ' ';
+              frag.appendChild(sp); chars.push({ el: sp, space: true, after: lastWord });
+            } else {
+              var w = document.createElement('span'); w.className = 'w'; lastWord = part;
+              part.split('').forEach(function (ch) { var c = document.createElement('span'); c.className = 'c'; c.textContent = ch; w.appendChild(c); chars.push({ el: c }); });
+              frag.appendChild(w);
+            }
+          });
+          n.parentNode.replaceChild(frag, n);
+        });
+      }
+      wrap(h1);
+      var caret = document.createElement('span'); caret.className = 'caret'; caret.setAttribute('aria-hidden', 'true');
+      var first = h1.querySelector('.c'); first.parentNode.insertBefore(caret, first);
+      h1.classList.add('ready');
+      var timer = null;
+      function finish() { h1.classList.remove('typing'); h1.classList.add('done'); }
+      function type() {
+        clearTimeout(timer);
+        chars.forEach(function (c) { c.el.classList.remove('on'); });
+        first.parentNode.insertBefore(caret, first);
+        h1.classList.remove('done'); h1.classList.add('typing');
+        var i = 0;
+        (function tick() {
+          if (i >= chars.length) { finish(); return; }
+          var c = chars[i++], delay = 38 + Math.random() * 56;
+          c.el.classList.add('on');
+          if (c.space) { delay += 40; if (c.after === 'code') delay += 560; }
+          else { c.el.parentNode.insertBefore(caret, c.el.nextSibling); }
+          timer = setTimeout(tick, delay);
+        })();
+      }
+      if (reduce) { chars.forEach(function (c) { c.el.classList.add('on'); }); caret.style.display = 'none'; finish(); return; }
+      h1.addEventListener('click', function () { if (h1.classList.contains('done')) type(); });
+      h1.setAttribute('title', 'Click to type it again');
+      timer = setTimeout(type, 700);
     })();
     // bouncy balls shoot out of the funnel; grab them and throw them anywhere on the screen
     (function () {

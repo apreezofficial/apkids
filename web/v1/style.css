@@ -205,3 +205,22 @@ dialog#shots::backdrop { background: rgba(61,20,6,.55); backdrop-filter: blur(5p
 .toyball.held { cursor: grabbing; filter: brightness(1.06); }
 .pit { cursor: pointer; }
 
+/* ---------- the typewriter headline ---------- */
+.js .hero h1:not(.ready) { visibility: hidden; animation: h1fallback 0s 2s forwards; }
+@keyframes h1fallback { to { visibility: visible; } }
+.hero h1 .w { display: inline-block; white-space: nowrap; }
+.hero h1 .c { display: inline-block; }
+.hero h1 .sp { display: inline-block; white-space: pre; }
+.hero h1.ready .hl { background: none; padding: 0; }
+.hero h1.ready .c, .hero h1.ready .sp { visibility: hidden; }
+.hero h1.ready .c.on, .hero h1.ready .sp.on { visibility: visible; }
+.hero h1.ready .c.on { animation: cpop .24s cubic-bezier(.2,1.9,.4,1); }
+.hero h1.ready .hl .c.on, .hero h1.ready .hl .sp.on { background: linear-gradient(transparent 62%, rgba(255,210,74,.9) 62%); }
+.hero h1.done { cursor: pointer; }
+@keyframes cpop { from { transform: translateY(.2em) scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+.caret { display: inline-block; width: 0; position: relative; }
+.caret::after { content: ""; position: absolute; left: .04em; bottom: -.06em; width: .11em; height: .88em; background: #0d2f21; border-radius: 2px; animation: blink 1s steps(1) infinite; }
+.typing .caret::after { animation: none; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero h1.ready .c.on { animation: none; } .caret::after { animation: none; } }
+
