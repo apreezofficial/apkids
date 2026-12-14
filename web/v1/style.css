@@ -199,3 +199,9 @@ dialog#shots::backdrop { background: rgba(61,20,6,.55); backdrop-filter: blur(5p
 @media (max-width: 640px) { .nav-arrow { display: none; } .strip figure { flex-basis: 90%; } .swipe-hint { bottom: 56px; } }
 @media (prefers-reduced-motion: reduce) { dialog#shots[open], .swipe-hint .a { animation: none; } .frame { animation: none; } }
 
+/* ---------- bouncy balls you can throw around ---------- */
+.toy-layer { position: fixed; inset: 0; pointer-events: none; z-index: 45; overflow: hidden; }
+.toyball { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: auto; touch-action: none; cursor: grab; user-select: none; will-change: transform; background: radial-gradient(circle at 32% 28%, #fff 0 7%, var(--c) 32%, var(--d) 100%); box-shadow: 0 7px 14px rgba(0,0,0,.24), inset -5px -7px 12px rgba(0,0,0,.14); }
+.toyball.held { cursor: grabbing; filter: brightness(1.06); }
+.pit { cursor: pointer; }
+

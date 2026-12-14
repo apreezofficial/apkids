@@ -148,7 +148,7 @@
       <p>More fun apps are on the way.</p>
       <div class="row">
         <a class="btn black" href="https://github.com/apreezofficial/dirty-type">Meet Dirty Type →</a>
-        <a class="btn line" href="apps.html">All apps</a>
+        <button class="btn line" type="button" id="ballsBtn">Bounce the balls 🎈</button>
       </div>
     </div>
     <div class="pit" aria-hidden="true">
@@ -225,6 +225,86 @@
       var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { play(); seen.disconnect(); } }); }, { threshold: .6 });
       seen.observe(box);
       box.querySelector('.mama').addEventListener('click', play);
+    })();
+    // bouncy balls shoot out of the funnel; grab them and throw them anywhere on the screen
+    (function () {
+      var pit = document.querySelector('.pit'), funnel = document.querySelector('.pit .tunnel'); if (!pit || !funnel) return;
+      var layer = document.createElement('div'); layer.className = 'toy-layer'; layer.setAttribute('aria-hidden', 'true'); document.body.appendChild(layer);
+      var balls = [], raf = 0, last = 0, quiet = 0, G = 2100, MAX = 40;
+      var pal = [['#ff6b6b', '#c93a3a'], ['#ffd24a', '#d29b0e'], ['#6cbff0', '#2f86c0'], ['#7fe0b8', '#2fa57b'], ['#b79cf5', '#7a58d6'], ['#ff8fc6', '#d4528f'], ['#ff9a4d', '#d46a16'], ['#c9ea3a', '#8fae0a']];
+      function rand(a, b) { return a + Math.random() * (b - a); }
+      function draw(b) { b.el.style.transform = 'translate(' + (b.x - b.r) + 'px,' + (b.y - b.r) + 'px)'; }
+      function wake() { quiet = 0; if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }
+      function attach(b) {
+        b.el.addEventListener('pointerdown', function (e) {
+          e.preventDefault(); b.held = true; try { b.el.setPointerCapture(e.pointerId); } catch (err) {}
+          b.hist = [{ x: e.clientX, y: e.clientY, t: performance.now() }]; b.dx = b.x - e.clientX; b.dy = b.y - e.clientY; b.vx = b.vy = 0;
+          b.el.classList.add('held'); wake();
+        });
+        b.el.addEventListener('pointermove', function (e) {
+          if (!b.held) return;
+          b.x = e.clientX + b.dx; b.y = e.clientY + b.dy;
+          var t = performance.now(); b.hist.push({ x: e.clientX, y: e.clientY, t: t });
+          while (b.hist.length > 6 || (b.hist.length > 1 && t - b.hist[0].t > 120)) b.hist.shift();
+          draw(b);
+        });
+        function up() {
+          if (!b.held) return; b.held = false; b.el.classList.remove('held');
+          var h = b.hist, n = h.length;
+          if (n > 1) {
+            var dt = (h[n - 1].t - h[0].t) / 1000;
+            if (dt > 0.001) { b.vx = (h[n - 1].x - h[0].x) / dt; b.vy = (h[n - 1].y - h[0].y) / dt; var sp = Math.hypot(b.vx, b.vy); if (sp > 3200) { b.vx *= 3200 / sp; b.vy *= 3200 / sp; } }
+          }
+          wake();
+        }
+        b.el.addEventListener('pointerup', up); b.el.addEventListener('pointercancel', up);
+      }
+      function make(x, y, vx, vy) {
+        var r = rand(20, 32), c = pal[Math.floor(Math.random() * pal.length)], el = document.createElement('div');
+        el.className = 'toyball'; el.style.cssText = 'width:' + 2 * r + 'px;height:' + 2 * r + 'px;--c:' + c[0] + ';--d:' + c[1];
+        layer.appendChild(el);
+        var b = { el: el, x: x, y: y, vx: vx, vy: vy, r: r, held: false, hist: [] };
+        attach(b); balls.push(b);
+        if (balls.length > MAX) { balls.shift().el.remove(); }
+        draw(b); wake();
+      }
+      function spawn(n) {
+        var r = funnel.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height * .3;
+        if (r.bottom < 0 || r.top > window.innerHeight) { x = window.innerWidth / 2; y = window.innerHeight * .4; }
+        for (var i = 0; i < n; i++) (function (i) { setTimeout(function () { make(x + rand(-10, 10), y, rand(-720, 720), rand(-1500, -700)); }, i * 95); })(i);
+      }
+      function step(now) {
+        var dt = Math.min((now - last) / 1000 || 0.016, 1 / 30); last = now;
+        var W = window.innerWidth, H = window.innerHeight, e = .72;
+        balls.forEach(function (b) {
+          if (b.held) return;
+          b.vy += G * dt; b.vx *= .9995; b.x += b.vx * dt; b.y += b.vy * dt;
+          if (b.x < b.r) { b.x = b.r; b.vx = Math.abs(b.vx) * e; } else if (b.x > W - b.r) { b.x = W - b.r; b.vx = -Math.abs(b.vx) * e; }
+          if (b.y < b.r) { b.y = b.r; b.vy = Math.abs(b.vy) * e; }
+          if (b.y > H - b.r) { b.y = H - b.r; b.vy = -Math.abs(b.vy) * e; b.vx *= .985; if (Math.abs(b.vy) < 60) b.vy = 0; }
+        });
+        for (var i = 0; i < balls.length; i++) for (var j = i + 1; j < balls.length; j++) {
+          var a = balls[i], c = balls[j], dx = c.x - a.x, dy = c.y - a.y, d = Math.hypot(dx, dy), min = a.r + c.r;
+          if (d < min && d > .001) {
+            var nx = dx / d, ny = dy / d, ov = (min - d) / 2;
+            if (!a.held) { a.x -= nx * ov; a.y -= ny * ov; } if (!c.held) { c.x += nx * ov; c.y += ny * ov; }
+            var rv = (c.vx - a.vx) * nx + (c.vy - a.vy) * ny;
+            if (rv < 0) { var imp = -(1 + .78) * rv / 2; if (!a.held) { a.vx -= imp * nx; a.vy -= imp * ny; } if (!c.held) { c.vx += imp * nx; c.vy += imp * ny; } }
+          }
+        }
+        var busy = false;
+        balls.forEach(function (b) { draw(b); if (b.held || Math.abs(b.vx) > 14 || Math.abs(b.vy) > 14) busy = true; });
+        quiet = busy ? 0 : quiet + 1;
+        raf = quiet > 45 ? 0 : requestAnimationFrame(step);
+      }
+      window.addEventListener('resize', function () { wake(); });
+      var btn = document.getElementById('ballsBtn'); if (btn) btn.addEventListener('click', function () { spawn(10); });
+      pit.addEventListener('click', function () { spawn(5); });
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce && 'IntersectionObserver' in window) {
+        var once = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { spawn(12); once.disconnect(); } }); }, { threshold: .45 });
+        once.observe(pit);
+      }
     })();
     // the screenshots popup: scroll sideways, with a little arrow hint
     (function () {
