@@ -48,6 +48,7 @@
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
       <div class="cloud c1" aria-hidden="true"></div><div class="cloud c2" aria-hidden="true"></div>
+      <div class="drips" id="drips" aria-hidden="true"></div>
       <div class="hero-copy">
         <h1 id="hero-title"><span class="hl">not the ap that code</span> but the ap that was once a kid</h1>
         <div class="ctas">
@@ -257,18 +258,41 @@
       var first = h1.querySelector('.c'); first.parentNode.insertBefore(caret, first);
       h1.classList.add('ready');
       var timer = null;
-      function finish() { h1.classList.remove('typing'); h1.classList.add('done'); }
+      var layer = document.getElementById('drips'), hero = h1.closest('.hero'), scene = hero && hero.querySelector('.scene'), rt = null;
+      function clearDrips() { if (layer) layer.innerHTML = ''; }
+      // the yellow marker drips down toward the hills, like honey
+      function drip() {
+        if (!layer || !scene || reduce) return;
+        clearDrips();
+        var hr = hero.getBoundingClientRect(), sr = scene.getBoundingClientRect(), floor = sr.top - hr.top + sr.height * 0.5;
+        var hl = Array.prototype.slice.call(h1.querySelectorAll('.hl .c')); if (!hl.length) return;
+        var n = Math.min(10, hl.length), used = {};
+        for (var k = 0; k < n; k++) {
+          var idx = Math.min(hl.length - 1, Math.floor((k + 0.2 + Math.random() * 0.6) * hl.length / n));
+          if (used[idx]) continue; used[idx] = 1;
+          var r = hl[idx].getBoundingClientRect(), w = 6 + Math.random() * 7;
+          var top = r.bottom - hr.top - 3, span = floor - top;
+          if (span < 60) continue;
+          // most drips hang short with a fat drop; a few run all the way to the hills
+          var L = Math.random() < 0.28 ? span + 30 : span * (0.14 + Math.random() * 0.5);
+          var d = document.createElement('i'); d.className = 'drip';
+          d.style.cssText = 'left:' + (r.left + r.width / 2 - hr.left - w / 2) + 'px;top:' + top + 'px;--w:' + w + 'px;--L:' + L + 'px;--d:' + (1.6 + L / 230 + Math.random() * 1.6) + 's;--delay:' + (Math.random() * 1.6) + 's';
+          layer.appendChild(d);
+        }
+      }
+      window.addEventListener('resize', function () { if (h1.classList.contains('done')) { clearTimeout(rt); rt = setTimeout(drip, 220); } });
+      function finish() { h1.classList.remove('typing'); h1.classList.add('done'); drip(); }
       function type() {
-        clearTimeout(timer);
+        clearTimeout(timer); clearDrips();
         chars.forEach(function (c) { c.el.classList.remove('on'); });
         first.parentNode.insertBefore(caret, first);
         h1.classList.remove('done'); h1.classList.add('typing');
         var i = 0;
         (function tick() {
           if (i >= chars.length) { finish(); return; }
-          var c = chars[i++], delay = 38 + Math.random() * 56;
+          var c = chars[i++], delay = 22 + Math.random() * 34;
           c.el.classList.add('on');
-          if (c.space) { delay += 40; if (c.after === 'code') delay += 560; }
+          if (c.space) { delay += 22; if (c.after === 'code') delay += 340; }
           else { c.el.parentNode.insertBefore(caret, c.el.nextSibling); }
           timer = setTimeout(tick, delay);
         })();
@@ -276,7 +300,7 @@
       if (reduce) { chars.forEach(function (c) { c.el.classList.add('on'); }); caret.style.display = 'none'; finish(); return; }
       h1.addEventListener('click', function () { if (h1.classList.contains('done')) type(); });
       h1.setAttribute('title', 'Click to type it again');
-      timer = setTimeout(type, 700);
+      timer = setTimeout(type, 500);
     })();
     // bouncy balls shoot out of the funnel; grab them and throw them anywhere on the screen
     (function () {
