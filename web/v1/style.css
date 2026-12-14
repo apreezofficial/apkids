@@ -26,7 +26,7 @@ a { color: inherit; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900; font-size: 25px; letter-spacing: -1px; }
 .nav ul { display: flex; gap: 6px; list-style: none; margin: 0 auto 0 8px; padding: 0; }
 .nav li a { display: block; padding: 9px 14px; border-radius: 14px; font-weight: 700; font-size: 16px; text-decoration: none; }
-.nav li a:hover { background: var(--cream); }
+.nav li a:hover, .nav li a[aria-current="page"] { background: var(--cream); }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 16px; font-weight: 800; font-size: 16px; text-decoration: none; border: 2px solid transparent; transition: transform .15s ease, box-shadow .15s ease; cursor: pointer; }
 .btn:hover { transform: translateY(-2px); }
 .btn.black { background: #0a0a0a; color: #fff; }
@@ -102,3 +102,18 @@ footer { position: relative; z-index: 6; margin-top: clamp(-150px, -14vw, -90px)
 @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
 
 /*FOOT-CSS*/
+
+/* ---------- All apps page ---------- */
+.hero.mini { padding-top: 120px; }
+.hero.mini h1 { font-size: clamp(44px, 8vw, 96px); }
+.hero.mini .scene { margin-top: 0; }
+.listwrap { position: relative; z-index: 4; margin-top: -2px; background: var(--paper); border-radius: 52px 52px 0 0; padding: 64px 24px 150px; }
+.grouphead { max-width: 860px; margin: 0 auto 16px; font-size: 13px; letter-spacing: .22em; font-weight: 900; color: #5c6b63; }
+.applist { list-style: none; max-width: 860px; margin: 0 auto 44px; padding: 0; display: grid; gap: 16px; }
+.appitem { display: grid; grid-template-columns: 88px 1fr auto; align-items: center; gap: 22px; padding: 18px 24px 18px 18px; border-radius: 32px; background: var(--c); box-shadow: 0 5px 0 rgba(13,47,33,.07); }
+.appitem .ico { width: 88px; height: 88px; border-radius: 26px; background: rgba(255,255,255,.8); display: grid; place-items: center; }
+.appitem h3 { margin: 0; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -.035em; font-weight: 900; }
+.appitem p { margin: 4px 0 0; font-size: 18px; font-weight: 500; }
+.status { display: inline-block; padding: 10px 18px; border-radius: 999px; font-weight: 800; font-size: 14px; background: rgba(255,255,255,.8); }
+footer.flat { margin-top: -56px; }
+@media (max-width: 640px) { .appitem { grid-template-columns: 68px 1fr; gap: 16px; } .appitem .ico { width: 68px; height: 68px; border-radius: 20px; } .appitem .act { grid-column: 1 / -1; } .listwrap { border-radius: 36px 36px 0 0; padding-top: 48px; } }
