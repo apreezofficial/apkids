@@ -257,7 +257,6 @@ dialog#shots::backdrop { background: rgba(61,20,6,.55); backdrop-filter: blur(5p
 .hero.theme-night h1 .w, .hero.theme-night h1 .c, .hero.theme-night h1 .sp { color: #f4f7ff; }
 .hero.theme-night h1 .hl .c, .hero.theme-night h1 .hl .w, .hero.theme-night h1 .hl .sp { color: #0b1a3a; }
 .hero.theme-night .btn.line { color: #f4f7ff; border-color: #f4f7ff; }
-.hero.theme-night .hero.theme-night .hero.theme-night 
 /* ---------- candy scene switch ---------- */
 .seasons { position: relative; z-index: 6; margin: 24px auto 0; width: min(440px, 92%); display: flex; align-items: stretch; background: #fff; border-radius: 999px; padding: 6px; box-shadow: inset 0 -5px 0 rgba(13,47,33,.08), 0 10px 22px rgba(13,47,33,.14); }
 .seasons button { position: relative; z-index: 2; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; background: transparent; padding: 11px 10px; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 900; font-size: 16px; color: var(--ink); }
