@@ -237,11 +237,6 @@ dialog#shots::backdrop { background: rgba(61,20,6,.55); backdrop-filter: blur(5p
 
 
 /* ---------- hero scenes: winter and night (summer is the default look) ---------- */
-.seasons { position: relative; z-index: 6; margin: 22px auto 0; width: fit-content; display: flex; gap: 6px; background: rgba(255,255,255,.9); padding: 6px; border-radius: 999px; box-shadow: 0 6px 16px rgba(13,47,33,.12); }
-.seasons button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; font-size: 18px; cursor: pointer; transition: background .2s ease, transform .15s ease; }
-.seasons button:hover { transform: scale(1.08); }
-.seasons button[aria-pressed="true"] { background: var(--ink); box-shadow: 0 3px 0 #082014; }
-.seasons button:focus-visible { outline: 3px solid #3a5bff; outline-offset: 2px; }
 .fx { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
 .flake { position: absolute; top: -20px; display: block; border-radius: 50%; background: #fff; box-shadow: 0 0 8px rgba(255,255,255,.8); animation: fall linear infinite; }
 @keyframes fall { to { transform: translate(var(--sway, 0px), 110vh); } }
@@ -262,6 +257,22 @@ dialog#shots::backdrop { background: rgba(61,20,6,.55); backdrop-filter: blur(5p
 .hero.theme-night h1 .w, .hero.theme-night h1 .c, .hero.theme-night h1 .sp { color: #f4f7ff; }
 .hero.theme-night h1 .hl .c, .hero.theme-night h1 .hl .w, .hero.theme-night h1 .hl .sp { color: #0b1a3a; }
 .hero.theme-night .btn.line { color: #f4f7ff; border-color: #f4f7ff; }
-.hero.theme-night .seasons { background: rgba(255,255,255,.16); }
-.hero.theme-night .seasons button { color: #fff; }
-.hero.theme-night .seasons button[aria-pressed="true"] { background: #f4f7ff; color: #0b1a3a; }
+/* ---------- candy scene switch ---------- */
+.seasons { position: relative; z-index: 6; margin: 24px auto 0; width: min(440px, 92%); display: flex; align-items: stretch; background: #fff; border-radius: 999px; padding: 6px; box-shadow: inset 0 -5px 0 rgba(13,47,33,.08), 0 10px 22px rgba(13,47,33,.14); }
+.seasons button { position: relative; z-index: 2; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; background: transparent; padding: 11px 10px; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 900; font-size: 16px; color: var(--ink); }
+.seasons button .ico { font-size: 20px; transition: transform .35s cubic-bezier(.3,1.8,.5,1); }
+.seasons button:hover .ico { transform: scale(1.25) rotate(-8deg); }
+.seasons button[aria-pressed="true"] .ico { transform: scale(1.1); }
+.seasons button:focus-visible { outline: 3px solid #3a5bff; outline-offset: 2px; }
+.knob { position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 12px) / 3); pointer-events: none; border-radius: 999px; background: linear-gradient(180deg, #ff9d82, #e8603a); box-shadow: 0 5px 0 #a8401c, 0 10px 18px rgba(184,67,15,.28); transition: transform .55s cubic-bezier(.34,1.56,.5,1); z-index: 1; overflow: hidden; }
+.seasons[data-pos="0"] .knob { transform: translateX(0); }
+.seasons[data-pos="1"] .knob { transform: translateX(100%); }
+.seasons[data-pos="2"] .knob { transform: translateX(200%); }
+.knob::before { content: ""; position: absolute; left: 8px; right: 8px; top: 5px; height: 40%; border-radius: 999px; background: rgba(255,255,255,.35); }
+.knob.squish { animation: squish .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes squish { 0% { scale: 1; } 35% { scale: 1.12 .88; } 100% { scale: 1; } }
+.seasons button[aria-pressed="true"] { color: #fff; }
+.hero.theme-night .seasons { background: rgba(255,255,255,.14); box-shadow: 0 10px 22px rgba(0,0,0,.25); }
+.hero.theme-night .seasons button { color: #f4f7ff; }
+@media (max-width: 520px) { .seasons button .lbl { display: none; } .seasons button { padding: 12px 14px; } }
+@media (prefers-reduced-motion: reduce) { .knob, .knob.squish, .seasons button .ico { transition: none; animation: none; } }

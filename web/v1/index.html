@@ -18,7 +18,7 @@
   <meta name="description" content="A little collection of kids' apps, built one at a time. The first one is Dirty Type.">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpolygon points=%2220.00%2C6.00 24.35%2C15.01 34.27%2C16.36 27.04%2C23.29 28.82%2C33.14 20.00%2C28.40 11.18%2C33.14 12.96%2C23.29 5.73%2C16.36 15.65%2C15.01%22 fill=%22%23ffd24a%22 stroke=%22%23ffd24a%22 stroke-width=%226%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2216%22 cy=%2220%22 r=%222%22 fill=%22%233d1406%22/%3E%3Ccircle cx=%2224%22 cy=%2220%22 r=%222%22 fill=%22%233d1406%22/%3E%3Cpath d=%22M15.2 24.4 Q20 29 24.8 24.4%22 fill=%22none%22 stroke=%22%233d1406%22 stroke-width=%222.2%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -67,11 +67,12 @@
           <a class="btn black" href="https://github.com/apreezofficial/dirty-type">Meet Dirty Type →</a>
           <a class="btn line" href="apps.html">All apps</a>
         </div>
-        <div class="seasons" role="group" aria-label="Hero scene">
-        <button type="button" data-season="winter" aria-pressed="false" aria-label="Winter scene" title="Winter">❄️</button>
-        <button type="button" data-season="summer" aria-pressed="false" aria-label="Summer scene" title="Summer">☀️</button>
-        <button type="button" data-season="night" aria-pressed="false" aria-label="Night scene" title="Night">🌙</button>
-      </div>
+        <div class="seasons" role="group" aria-label="Hero scene" data-pos="1">
+          <i class="knob" aria-hidden="true"><b></b></i>
+          <button type="button" data-season="winter" aria-pressed="false" aria-label="Winter scene"><span class="ico">❄️</span><span class="lbl">Winter</span></button>
+          <button type="button" data-season="summer" aria-pressed="false" aria-label="Summer scene"><span class="ico">☀️</span><span class="lbl">Summer</span></button>
+          <button type="button" data-season="night" aria-pressed="false" aria-label="Night scene"><span class="ico">🌙</span><span class="lbl">Night</span></button>
+        </div>
       </div>
 
       <div class="scene" aria-hidden="true">
@@ -254,6 +255,9 @@
         ['winter', 'night'].forEach(function (t) { hero.classList.remove('theme-' + t); });
         if (season === 'winter' || season === 'night') hero.classList.add('theme-' + season);
         btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.season === season)); });
+        var pos = { winter: 0, summer: 1, night: 2 }[season];
+        var box = hero.querySelector('.seasons'); if (box) box.setAttribute('data-pos', String(pos));
+        if (!reduce && box) { var k = box.querySelector('.knob'); k.classList.remove('squish'); void k.offsetWidth; k.classList.add('squish'); }
         fx.innerHTML = '';
         if (reduce) return;
         if (season === 'winter') snow(); else if (season === 'night') stars();
