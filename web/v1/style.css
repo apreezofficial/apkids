@@ -124,3 +124,28 @@ footer.flat { margin-top: -56px; }
 .tkey:active { transform: translateY(13px) scale(.95); }
 .tkey.lamb:hover { transform: rotate(-7deg) scale(1.07); }
 .tkey.lamb:active { transform: rotate(5deg) scale(.96); }
+
+/* ---------- the candy that spits out the other chips ---------- */
+.spit { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 30px; min-height: 104px; }
+.mama { position: relative; display: inline-grid; place-items: center; border: 0; background: none; padding: 0; cursor: pointer; filter: drop-shadow(0 8px 0 rgba(61,20,6,.12)); transition: transform .2s cubic-bezier(.3,1.6,.5,1); z-index: 3; }
+.mama span { position: absolute; font-weight: 900; font-size: 22px; letter-spacing: -.01em; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.18); }
+.mama:hover { transform: rotate(-4deg) scale(1.05); }
+.mama:active { transform: scale(.92) rotate(3deg); }
+.out { display: inline-flex; align-items: center; gap: 8px; background: #fff; border-radius: 999px; padding: 13px 20px; font-weight: 900; font-size: 17px; box-shadow: 0 5px 0 rgba(61,20,6,.1), 0 14px 24px rgba(184,67,15,.16); z-index: 2; }
+.out b { font-size: 22px; font-weight: 400; }
+.spark { position: absolute; width: 14px; height: 14px; left: 118px; top: 44px; background: var(--hl); border-radius: 3px; opacity: 0; transform: rotate(45deg); z-index: 1; }
+.spit.go .out { animation: spit 1.05s cubic-bezier(.2,1.3,.35,1) both; }
+.spit.go .o2 { animation-delay: .22s; }
+.spit.go .mama { animation: gulp .6s ease both; }
+.spit.go .spark { animation: sparkle .9s ease-out both; }
+.spit.go .s2 { --dx: 80px; --dy: -26px; animation-delay: .1s; } .spit.go .s3 { --dx: 120px; --dy: 22px; animation-delay: .22s; } .spit.go .s4 { --dx: 40px; --dy: 30px; animation-delay: .3s; } .spit.go .s1 { --dx: 60px; --dy: -40px; }
+@keyframes spit {
+  0% { opacity: 0; transform: translate(-190px, 6px) scale(.2) rotate(-260deg); }
+  45% { opacity: 1; transform: translate(14px, -44px) scale(1.2) rotate(18deg); }
+  70% { transform: translate(-4px, 8px) scale(.94) rotate(-6deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes gulp { 0%, 100% { transform: none; } 25% { transform: scale(1.18, .86) rotate(-3deg); } 55% { transform: scale(.9, 1.1) rotate(3deg); } }
+@keyframes sparkle { 0% { opacity: 1; transform: translate(0, 0) rotate(45deg) scale(.4); } 100% { opacity: 0; transform: translate(var(--dx, 60px), var(--dy, -30px)) rotate(225deg) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .spit.go .out, .spit.go .mama, .spit.go .spark { animation: none; } }
+
