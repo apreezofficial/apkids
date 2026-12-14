@@ -5,11 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>apkids · apps from someone who was once a kid</title>
   <meta name="description" content="A little collection of kids' apps, built one at a time. The first one is Dirty Type.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpolygon points=%2220.00%2C6.00 24.35%2C15.01 34.27%2C16.36 27.04%2C23.29 28.82%2C33.14 20.00%2C28.40 11.18%2C33.14 12.96%2C23.29 5.73%2C16.36 15.65%2C15.01%22 fill=%22%23ffd24a%22 stroke=%22%23ffd24a%22 stroke-width=%226%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2216%22 cy=%2220%22 r=%222%22 fill=%22%233d1406%22/%3E%3Ccircle cx=%2224%22 cy=%2220%22 r=%222%22 fill=%22%233d1406%22/%3E%3Cpath d=%22M15.2 24.4 Q20 29 24.8 24.4%22 fill=%22none%22 stroke=%22%233d1406%22 stroke-width=%222.2%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
+      <symbol id="logo" viewBox="0 0 40 40"><polygon points="20.00,6.00 24.35,15.01 34.27,16.36 27.04,23.29 28.82,33.14 20.00,28.40 11.18,33.14 12.96,23.29 5.73,16.36 15.65,15.01" fill="#e3a812" stroke="#e3a812" stroke-width="6" stroke-linejoin="round" transform="translate(0 1.6)"/><polygon points="20.00,6.00 24.35,15.01 34.27,16.36 27.04,23.29 28.82,33.14 20.00,28.40 11.18,33.14 12.96,23.29 5.73,16.36 15.65,15.01" fill="#ffd24a" stroke="#ffd24a" stroke-width="6" stroke-linejoin="round"/><ellipse cx="14" cy="11" rx="4" ry="2" fill="#fff" opacity=".55" transform="rotate(-24 14 11)"/><circle cx="16" cy="20" r="2" fill="#3d1406"/><circle cx="24" cy="20" r="2" fill="#3d1406"/><path d="M15.2 24.4 Q20 29 24.8 24.4" fill="none" stroke="#3d1406" stroke-width="2.2" stroke-linecap="round"/><circle cx="12.2" cy="24" r="2.1" fill="#ff8d72" opacity=".75"/><circle cx="27.8" cy="24" r="2.1" fill="#ff8d72" opacity=".75"/></symbol>
+      <symbol id="funnel" viewBox="0 0 120 110"><ellipse cx="60" cy="104" rx="30" ry="5" fill="#0c3b2a" opacity=".22"/><rect x="48" y="72" width="24" height="30" rx="8" fill="#e3a812"/><rect x="48" y="72" width="24" height="30" rx="8" fill="url(#clayShine)"/><path d="M6 24 H114 L76 76 H44Z" fill="#e3a812"/><path d="M6 20 H114 L76 72 H44Z" fill="#ffd24a"/><path d="M6 20 H114 L76 72 H44Z" fill="url(#clayShine)"/><ellipse cx="60" cy="20" rx="54" ry="14" fill="#ffe58a"/><ellipse cx="60" cy="22" rx="44" ry="9" fill="#b9820c"/><rect x="40" y="52" width="40" height="9" rx="4.500" fill="#ff8d72" transform="rotate(0)" opacity=".9"/><ellipse cx="30" cy="40" rx="7" ry="3" fill="#fff" opacity=".45" transform="rotate(32 30 40)"/></symbol>
       <filter id="clayGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .1  0 0 0 0 .25  0 0 0 0 .15  0 0 0 .9 -.25" result="speck"/><feComposite in="speck" in2="SourceAlpha" operator="in" result="clip"/><feBlend in="SourceGraphic" in2="clip" mode="multiply"/></filter>
       <radialGradient id="clayShine" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></radialGradient>
       <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58b67a"/><stop offset="1" stop-color="#2f8a58"/></linearGradient>
@@ -29,7 +32,7 @@
 
   <header class="nav" role="banner">
     <a class="brand" href="#top" aria-label="apkids home">
-      <svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path d="M2 28 V16 Q2 2 17 2 Q32 2 32 16 V28Z" fill="#6cbff0"/><path d="M8 28 V17 Q8 8 17 8 Q26 8 26 17 V28Z" fill="#ff8d72"/><path d="M13 28 V18 Q13 14 17 14 Q21 14 21 18 V28Z" fill="#ffd24a"/></svg>
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg>
       apkids
     </a>
     <nav aria-label="Main"><ul>
@@ -74,8 +77,8 @@
           <g class="bob" style="--r:-4deg; color:#b79cf5"><use href="#candy" x="190" y="332" width="104" height="56"/></g>
           <g class="bob b4" style="--r:5deg; color:#6cbff0"><use href="#candy" x="1170" y="400" width="86" height="46"/></g>
 
-          <!-- the rainbow tunnel -->
-          <g><path d="M560 452 V420 Q560 372 616 372 Q672 372 672 420 V452Z" fill="#6cbff0"/><path d="M576 452 V424 Q576 388 616 388 Q656 388 656 424 V452Z" fill="#ff8d72"/><path d="M592 452 V428 Q592 404 616 404 Q640 404 640 428 V452Z" fill="#ffd24a"/><path d="M560 452 V420 Q560 372 616 372 Q672 372 672 420 V452Z" fill="url(#clayShine)"/></g>
+          <!-- the ball funnel -->
+          <use href="#funnel" x="556" y="352" width="112" height="103"/>
         </svg>
       </div>
     </section>
@@ -149,7 +152,7 @@
         <use href="#pine" x="90" y="40" width="70" height="128"/><use href="#pine" x="160" y="86" width="48" height="88"/><use href="#pine" x="1240" y="30" width="74" height="136"/><use href="#pine" x="1180" y="84" width="48" height="88"/><use href="#pine" x="1330" y="96" width="54" height="98"/><use href="#pine" x="520" y="40" width="46" height="84"/>
       </svg>
       <canvas id="ballpit"></canvas>
-      <svg class="tunnel" viewBox="0 0 120 96"><path d="M4 96 V52 Q4 4 60 4 Q116 4 116 52 V96Z" fill="#6cbff0"/><path d="M20 96 V56 Q20 22 60 22 Q100 22 100 56 V96Z" fill="#ff8d72"/><path d="M36 96 V60 Q36 40 60 40 Q84 40 84 60 V96Z" fill="#ffd24a"/><path d="M4 96 V52 Q4 4 60 4 Q116 4 116 52 V96Z" fill="url(#clayShine)"/></svg>
+      <svg class="tunnel" viewBox="0 0 120 110"><use href="#funnel" width="120" height="110"/></svg>
     </div>
   </section>
   </main>
@@ -157,7 +160,7 @@
   <footer>
     <div class="foot">
       <div>
-        <a class="brand" href="#top"><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path d="M2 28 V16 Q2 2 17 2 Q32 2 32 16 V28Z" fill="#6cbff0"/><path d="M8 28 V17 Q8 8 17 8 Q26 8 26 17 V28Z" fill="#ff8d72"/><path d="M13 28 V18 Q13 14 17 14 Q21 14 21 18 V28Z" fill="#ffd24a"/></svg>apkids</a>
+        <a class="brand" href="#top"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg>apkids</a>
         <p class="blurb">not the ap that code but the ap that was once a kid.</p>
       </div>
       <div><h3>APPS</h3><ul><li><a href="https://github.com/apreezofficial/dirty-type">Dirty Type</a></li><li><a href="apps.html">All apps</a></li></ul></div>
