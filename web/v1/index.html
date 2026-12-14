@@ -103,7 +103,7 @@
             </div>
             <div class="row">
               <a class="btn accent" href="https://github.com/apreezofficial/dirty-type">Get Dirty Type →</a>
-              <a class="btn white" href="https://github.com/apreezofficial/dirty-type#screenshots">See the screenshots</a>
+              <button class="btn white" type="button" id="shotsBtn" aria-haspopup="dialog">See the screenshots</button>
             </div>
           </div>
           <div class="art" aria-hidden="true">
@@ -178,6 +178,34 @@
     </div>
     <div class="legal"><span>© 2026 apkids. Made with care for little hands.</span><span>Open source on GitHub</span></div>
   </footer>
+
+  <dialog id="shots" aria-labelledby="shots-title">
+    <div class="shots-head">
+      <h2 id="shots-title">Dirty Type, up close</h2>
+      <span class="count" id="shotsCount" aria-live="polite">1 / 12</span>
+      <button type="button" class="x" id="shotsClose" aria-label="Close the pictures">✕</button>
+    </div>
+    <div class="strip-wrap">
+      <button type="button" class="nav-arrow left" id="shotsPrev" aria-label="Previous picture">‹</button>
+      <div class="strip" id="strip" tabindex="0" role="region" aria-label="Dirty Type screenshots. Scroll sideways to see more.">
+        <figure><div class="frame"><img alt="Dirty Type: Say hello" data-src="onboarding.jpg" width="1500" height="1098" decoding="async"></div><figcaption><b>1</b> Say hello</figcaption></figure>
+        <figure><div class="frame"><img alt="Dirty Type: Home" data-src="home.jpg" width="1500" height="1098" decoding="async"></div><figcaption><b>2</b> Home</figcaption></figure>
+        <figure><div class="frame"><img alt="Dirty Type: Learn" data-src="learn.jpg" width="1500" height="1098" decoding="async"></div><figcaption><b>3</b> Learn</figcaption></figure>
+        <figure><div class="frame"><img alt="Dirty Type: Lessons" data-src="lesson.jpg" width="1500" height="1098" decoding="async"></div><figcaption><b>4</b> Lessons</figcaption></figure>
+        <figure><div class="frame"><img alt="Dirty Type: Typing drills" data-src="drill.jpg" width="1500" height="1098" decoding="async"></div><figcaption><b>5</b> Typing drills</figcaption></figure>
+        <figure><div class="frame"><img alt="Dirty Type: Candies!" data-src="candies.jpg" width="1500" height="1098" decoding="async"></div><figcaption><b>6</b> Candies!</figcaption></figure>
+        <figure><div class="frame"><img alt="Dirty Type: Speed test" data-src="speed-test.jpg" width="1500" height="1098" decoding="async"></div><figcaption><b>7</b> Speed test</figcaption></figure>
+        <figure><div class="frame"><img alt="Dirty Type: Games" data-src="games.jpg" width="1500" height="1098" decoding="async"></div><figcaption><b>8</b> Games</figcaption></figure>
+        <figure><div class="frame"><img alt="Dirty Type: Word Rain" data-src="word-rain.jpg" width="1500" height="1098" decoding="async"></div><figcaption><b>9</b> Word Rain</figcaption></figure>
+        <figure><div class="frame"><img alt="Dirty Type: Key Runner" data-src="key-runner.jpg" width="1500" height="1098" decoding="async"></div><figcaption><b>10</b> Key Runner</figcaption></figure>
+        <figure><div class="frame"><img alt="Dirty Type: Profile" data-src="profile.jpg" width="1500" height="1098" decoding="async"></div><figcaption><b>11</b> Profile</figcaption></figure>
+        <figure><div class="frame"><img alt="Dirty Type: Sticker book" data-src="stickers.jpg" width="1500" height="1098" decoding="async"></div><figcaption><b>12</b> Sticker book</figcaption></figure>
+      </div>
+      <button type="button" class="nav-arrow right" id="shotsNext" aria-label="Next picture">›</button>
+      <div class="swipe-hint" id="swipeHint" aria-hidden="true"><span class="a l">‹</span><span class="t">scroll sideways</span><span class="a r">›</span></div>
+    </div>
+    <p class="shots-note">Pictures load from the Dirty Type page on GitHub.</p>
+  </dialog>
   <script>
     document.documentElement.classList.add('js');
     // reveal sections as they scroll into view
@@ -197,6 +225,47 @@
       var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { play(); seen.disconnect(); } }); }, { threshold: .6 });
       seen.observe(box);
       box.querySelector('.mama').addEventListener('click', play);
+    })();
+    // the screenshots popup: scroll sideways, with a little arrow hint
+    (function () {
+      var dlg = document.getElementById('shots'), open = document.getElementById('shotsBtn'); if (!dlg || !open) return;
+      var base = 'https://raw.githubusercontent.com/apreezofficial/dirty-type/staging/docs/screenshots/';
+      var strip = document.getElementById('strip'), count = document.getElementById('shotsCount'), hint = document.getElementById('swipeHint');
+      var figs = strip.querySelectorAll('figure'), loaded = false, scrolled = false;
+      function load() {
+        if (loaded) return; loaded = true;
+        strip.querySelectorAll('img').forEach(function (img) {
+          img.addEventListener('error', function () { img.closest('.frame').classList.add('broken'); });
+          img.addEventListener('load', function () { img.closest('.frame').classList.add('ok'); });
+          img.src = base + img.getAttribute('data-src');
+        });
+      }
+      function step() { return figs[1] ? figs[1].offsetLeft - figs[0].offsetLeft : strip.clientWidth; }
+      function go(dir) { strip.scrollBy({ left: dir * step(), behavior: 'smooth' }); }
+      function index() { return Math.max(0, Math.min(figs.length - 1, Math.round(strip.scrollLeft / step()))); }
+      function sync() {
+        count.textContent = (index() + 1) + ' / ' + figs.length;
+        if (!scrolled && strip.scrollLeft > 30) { scrolled = true; hint.classList.add('gone'); }
+      }
+      open.addEventListener('click', function () {
+        load();
+        if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+        strip.scrollLeft = 0; scrolled = false; hint.classList.remove('gone'); sync();
+        setTimeout(function () { strip.focus({ preventScroll: true }); }, 50);
+      });
+      function close() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); open.focus(); }
+      document.getElementById('shotsClose').addEventListener('click', close);
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+      document.getElementById('shotsPrev').addEventListener('click', function () { go(-1); });
+      document.getElementById('shotsNext').addEventListener('click', function () { go(1); });
+      strip.addEventListener('scroll', sync, { passive: true });
+      strip.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+      // a mouse wheel scrolls sideways, and you can drag with the mouse
+      strip.addEventListener('wheel', function (e) { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); strip.scrollLeft += e.deltaY; } }, { passive: false });
+      var down = false, sx = 0, sl = 0;
+      strip.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; sx = e.clientX; sl = strip.scrollLeft; strip.classList.add('drag'); });
+      window.addEventListener('pointermove', function (e) { if (down) strip.scrollLeft = sl - (e.clientX - sx); });
+      window.addEventListener('pointerup', function () { down = false; strip.classList.remove('drag'); });
     })();
     // Woolly talks: press her to hear and read what she says
     (function () {
