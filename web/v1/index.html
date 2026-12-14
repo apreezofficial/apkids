@@ -510,12 +510,39 @@
         e.stopPropagation(); muted = !muted; try { localStorage.setItem('apkidsMute', muted ? '1' : '0'); } catch (err) {}
         if (muted && speech) speechSynthesis.cancel(); paintMute();
       });
+      // iOS Safari loads voices late and drops speech queued right after cancel(),
+      // so wait for the voice list, skip cancel() and retry once if nothing starts.
+      var voice = null, voiceTried = false;
+      function pickVoice() {
+        var all = speechSynthesis.getVoices() || [];
+        if (!all.length) return null;
+        var en = all.filter(function (x) { return /^en/i.test(x.lang); });
+        return en.filter(function (x) { return /samantha|karen|daniel|ava|allison|zoe/i.test(x.name); })[0] || en[0] || null;
+      }
+      if (speech) {
+        voice = pickVoice();
+        speechSynthesis.addEventListener('voiceschanged', function () { voice = pickVoice(); });
+      }
+      function utter(t) {
+        var u = new SpeechSynthesisUtterance(t);
+        u.lang = 'en-US'; u.pitch = 1.7; u.rate = 1.05; u.volume = 1;
+        if (voice) u.voice = voice;
+        return u;
+      }
       function speak(t) {
         if (muted || !speech) return;
-        speechSynthesis.cancel();
-        var u = new SpeechSynthesisUtterance(t); u.pitch = 1.7; u.rate = 1.05;
-        var v = (speechSynthesis.getVoices() || []).filter(function (x) { return /^en/i.test(x.lang); })[0]; if (v) u.voice = v;
+        if (!voice) voice = pickVoice();
+        var started = false;
+        var u = utter(t);
+        u.onstart = function () { started = true; };
         speechSynthesis.speak(u);
+        // if iOS dropped it, try once more with the default voice
+        setTimeout(function () {
+          if (!started && !muted && !voiceTried) {
+            voiceTried = true; speechSynthesis.resume();
+            var again = utter(t); again.voice = null; speechSynthesis.speak(again);
+          }
+        }, 900);
       }
       function say(target, text, voice) {
         clearInterval(typer); clearTimeout(hideT);
