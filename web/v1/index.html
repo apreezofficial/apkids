@@ -325,6 +325,7 @@
         clearDrips();
         var hr = hero.getBoundingClientRect(), sr = scene.getBoundingClientRect(), floor = sr.top - hr.top + sr.height * 0.5;
         var hl = Array.prototype.slice.call(h1.querySelectorAll('.hl .c')); if (!hl.length) return;
+        var allChars = Array.prototype.slice.call(h1.querySelectorAll('.c'));
         var n = Math.min(10, hl.length), used = {};
         for (var k = 0; k < n; k++) {
           var idx = Math.min(hl.length - 1, Math.floor((k + 0.2 + Math.random() * 0.6) * hl.length / n));
@@ -334,6 +335,16 @@
           if (span < 60) continue;
           // most drips hang short with a fat drop; a few run all the way to the hills
           var L = Math.random() < 0.28 ? span + 30 : span * (0.14 + Math.random() * 0.5);
+          // if a letter sits under this drip, it lands on that letter and stops there
+          var landing = null;
+          allChars.forEach(function (ch) {
+            var q = ch.getBoundingClientRect();
+            if (q.top <= r.bottom + 2 || q.height === 0) return;
+            if (q.left + q.width * .15 > r.left + r.width / 2 + w / 2 || q.right - q.width * .15 < r.left + r.width / 2 - w / 2) return;
+            var t = q.top - hr.top;
+            if (landing === null || t < landing) landing = t;
+          });
+          if (landing !== null && landing - top - 6 < L) L = Math.max(10, landing - top - 6);
           var d = document.createElement('i'); d.className = 'drip';
           d.style.cssText = 'left:' + (r.left + r.width / 2 - hr.left - w / 2) + 'px;top:' + top + 'px;--w:' + w + 'px;--L:' + L + 'px;--d:' + (1.6 + L / 230 + Math.random() * 1.6) + 's;--delay:' + (Math.random() * 1.6) + 's';
           layer.appendChild(d);
