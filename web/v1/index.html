@@ -368,9 +368,10 @@
         })();
       }
       if (reduce) { chars.forEach(function (c) { c.el.classList.add('on'); }); caret.style.display = 'none'; finish(); return; }
-      h1.addEventListener('click', function () { if (h1.classList.contains('done')) type(); });
-      h1.setAttribute('title', 'Click to type it again');
-      timer = setTimeout(type, 500);
+      // no typing: the full headline shows at once, and the marker drips straight away
+      chars.forEach(function (c) { c.el.classList.add('on'); });
+      caret.style.display = 'none';
+      finish();
     })();
     // bouncy balls shoot out of the funnel; grab them and throw them anywhere on the screen
     (function () {
