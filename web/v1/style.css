@@ -149,3 +149,17 @@ footer.flat { margin-top: -56px; }
 @keyframes sparkle { 0% { opacity: 1; transform: translate(0, 0) rotate(45deg) scale(.4); } 100% { opacity: 0; transform: translate(var(--dx, 60px), var(--dy, -30px)) rotate(225deg) scale(1.1); } }
 @media (prefers-reduced-motion: reduce) { .spit.go .out, .spit.go .mama, .spit.go .spark { animation: none; } }
 
+/* ---------- Woolly talks ---------- */
+.woolly { cursor: pointer; }
+.mouth { transform-box: fill-box; transform-origin: center; transform: scaleY(.2); }
+.woolly.talking .mouth { animation: talk .22s ease-in-out infinite alternate; }
+@keyframes talk { to { transform: scaleY(1); } }
+.sr:focus { position: static; width: auto; height: auto; clip: auto; overflow: visible; padding: 8px 14px; margin-bottom: 12px; border-radius: 12px; background: #fff; font-weight: 800; border: 2px solid var(--accent); }
+.bubble { position: absolute; z-index: 60; background: #fff; color: #3d1406; border-radius: 24px; padding: 12px 18px; font-size: 18px; font-weight: 800; line-height: 1.25; box-shadow: 0 6px 0 rgba(61,20,6,.1), 0 18px 34px rgba(0,0,0,.18); display: flex; align-items: center; gap: 10px; min-height: 52px; }
+.bubble[hidden] { display: none; }
+.bubble::after { content: ""; position: absolute; left: 36px; bottom: -14px; border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 16px solid #fff; }
+.bubble.pop { animation: bpop .35s cubic-bezier(.2,1.6,.4,1); }
+@keyframes bpop { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
+.bmute { border: 0; background: #fff0ec; border-radius: 999px; width: 32px; height: 32px; font-size: 16px; cursor: pointer; flex: none; }
+@media (prefers-reduced-motion: reduce) { .woolly.talking .mouth { animation: none; transform: scaleY(.7); } .bubble.pop { animation: none; } }
+

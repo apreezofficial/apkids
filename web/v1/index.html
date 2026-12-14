@@ -72,7 +72,7 @@
 <g class="tkey"><g class="bob b4" style="--r:-2deg"><use href="#key" x="574" y="244" width="104" height="112" style="color:#6cbff0"/><text x="626" y="314" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="60" fill="#0d2f21">P</text></g></g>
 <g class="tkey"><g class="bob" style="--r:2deg"><use href="#key" x="696" y="198" width="104" height="112" style="color:#ffd24a"/><text x="748" y="268" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="60" fill="#0d2f21">E</text></g></g>
 
-<g class="tkey lamb"><g class="bob b3" style="--r:-5deg"><use href="#lamb" x="868" y="300" width="150" height="140"/></g></g>
+<g class="tkey lamb woolly"><g class="bob b3" style="--r:-5deg"><use href="#lamb" x="868" y="300" width="150" height="140"/><ellipse class="mouth" cx="943" cy="401" rx="6.500" ry="5" fill="#7a2a3a"/></g></g>
           <g class="bob b2" style="--r:4deg; color:#ff8d72"><use href="#candy" x="1080" y="290" width="120" height="64"/></g>
           <g class="bob" style="--r:-4deg; color:#b79cf5"><use href="#candy" x="190" y="332" width="104" height="56"/></g>
           <g class="bob b4" style="--r:5deg; color:#6cbff0"><use href="#candy" x="1170" y="400" width="86" height="46"/></g>
@@ -91,6 +91,7 @@
             <span class="candytag">TYPING</span>
             <h2 id="t-dirty">Learn to type with <span>candies and games</span></h2>
             <p>Meet Woolly the lamb. Type, play and collect candies!</p>
+            <button class="sr" id="woollyBtn" type="button">Hear Woolly say hi</button>
             <div class="spit" id="spit">
               <button class="mama" type="button" aria-label="Candies. Press me!">
                 <svg viewBox="0 0 150 80" width="170" height="91" aria-hidden="true"><use href="#candy" style="color:#b8430f"/></svg>
@@ -118,7 +119,7 @@
                 <path d="M0 360 Q150 280 300 340 T560 320 V520 H0Z" fill="url(#hillA)" filter="url(#clayGrain)"/>
                 <path d="M0 430 Q200 370 380 420 T560 410 V520 H0Z" fill="url(#hillC)" filter="url(#clayGrain)"/>
                 <use href="#pine" x="56" y="270" width="64" height="116"/><use href="#pine" x="440" y="262" width="60" height="110"/>
-                <g class="bob b3" style="--r:-2deg"><use href="#lamb" x="150" y="150" width="260" height="244"/></g>
+                <g class="woolly"><g class="bob b3" style="--r:-2deg"><use href="#lamb" x="150" y="150" width="260" height="244"/><ellipse class="mouth" cx="280" cy="326" rx="11" ry="8" fill="#7a2a3a"/></g></g>
               </g>
               <use href="#blobPath" fill="none" stroke="#fff" stroke-width="16" stroke-linejoin="round"/>
               <path d="M70 150 Q58 62 190 50 Q330 22 432 62 Q522 102 506 232 Q532 362 440 442 Q330 502 190 472 Q60 442 54 322 Q38 232 70 150Z" fill="none" stroke="#3d1406" stroke-opacity=".08" stroke-width="2"/>
@@ -196,6 +197,60 @@
       var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { play(); seen.disconnect(); } }); }, { threshold: .6 });
       seen.observe(box);
       box.querySelector('.mama').addEventListener('click', play);
+    })();
+    // Woolly talks: press her to hear and read what she says
+    (function () {
+      var lines = ["Hi! I'm Woolly!", "Let's learn to type!", "Press the keys with me!", "Candies are yummy!", "You're doing great!", "Want to play a game?", "Can you find the F key?"];
+      var next = 0, typer = null, hideT = null, speech = 'speechSynthesis' in window;
+      var muted = false; try { muted = localStorage.getItem('apkidsMute') === '1'; } catch (e) {}
+      var bubble = document.createElement('div');
+      bubble.className = 'bubble'; bubble.hidden = true; bubble.setAttribute('role', 'status');
+      bubble.innerHTML = '<span class="bt"></span>' + (speech ? '<button type="button" class="bmute"></button>' : '');
+      document.body.appendChild(bubble);
+      var bt = bubble.querySelector('.bt'), mute = bubble.querySelector('.bmute');
+      function paintMute() { if (!mute) return; mute.textContent = muted ? '🔇' : '🔊'; mute.setAttribute('aria-label', muted ? "Turn Woolly's voice on" : "Turn Woolly's voice off"); }
+      paintMute();
+      if (mute) mute.addEventListener('click', function (e) {
+        e.stopPropagation(); muted = !muted; try { localStorage.setItem('apkidsMute', muted ? '1' : '0'); } catch (err) {}
+        if (muted && speech) speechSynthesis.cancel(); paintMute();
+      });
+      function speak(t) {
+        if (muted || !speech) return;
+        speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(t); u.pitch = 1.7; u.rate = 1.05;
+        var v = (speechSynthesis.getVoices() || []).filter(function (x) { return /^en/i.test(x.lang); })[0]; if (v) u.voice = v;
+        speechSynthesis.speak(u);
+      }
+      function say(target, text, voice) {
+        clearInterval(typer); clearTimeout(hideT);
+        document.querySelectorAll('.woolly.talking').forEach(function (w) { w.classList.remove('talking'); });
+        var r = target.getBoundingClientRect();
+        bubble.hidden = false; bt.textContent = '';
+        var w = Math.min(250, window.innerWidth - 24);
+        bubble.style.maxWidth = w + 'px';
+        var left = Math.max(12, Math.min(window.innerWidth - w - 12, r.left + r.width / 2 - 44)) + window.pageXOffset;
+        bubble.style.left = left + 'px';
+        bubble.style.top = (r.top + window.pageYOffset - 20) + 'px';
+        bubble.style.transform = 'translateY(-100%)';
+        bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop');
+        target.classList.add('talking');
+        if (voice) speak(text);
+        var i = 0;
+        typer = setInterval(function () {
+          bt.textContent = text.slice(0, ++i);
+          if (i >= text.length) { clearInterval(typer); hideT = setTimeout(function () { target.classList.remove('talking'); }, 500); hideT = setTimeout(function () { bubble.hidden = true; }, 3600); }
+        }, 34);
+      }
+      function talk(target) { say(target, lines[next++ % lines.length], true); }
+      document.querySelectorAll('.woolly').forEach(function (w) { w.addEventListener('click', function () { talk(w); }); });
+      var btn = document.getElementById('woollyBtn');
+      var panelLamb = document.querySelector('.art .woolly');
+      if (btn && panelLamb) btn.addEventListener('click', function () { talk(panelLamb); });
+      // she says hi on her own the first time she is on screen (text only, the browser needs a press before sound)
+      if (panelLamb && 'IntersectionObserver' in window) {
+        var greet = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { setTimeout(function () { say(panelLamb, "Hi! I'm Woolly! Tap me!", false); }, 900); greet.disconnect(); } }); }, { threshold: .7 });
+        greet.observe(panelLamb);
+      }
     })();
     // click or tap a key, Woolly or a button for a little burst of candies
     (function () {
