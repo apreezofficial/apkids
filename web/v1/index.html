@@ -57,7 +57,8 @@
   </header>
 
   <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="fx" id="fx" aria-hidden="true"></div>
       <div class="cloud c1" aria-hidden="true"></div><div class="cloud c2" aria-hidden="true"></div>
       <div class="drips" id="drips" aria-hidden="true"></div>
       <div class="hero-copy">
@@ -66,6 +67,11 @@
           <a class="btn black" href="https://github.com/apreezofficial/dirty-type">Meet Dirty Type →</a>
           <a class="btn line" href="apps.html">All apps</a>
         </div>
+        <div class="seasons" role="group" aria-label="Hero scene">
+        <button type="button" data-season="winter" aria-pressed="false" aria-label="Winter scene" title="Winter">❄️</button>
+        <button type="button" data-season="summer" aria-pressed="false" aria-label="Summer scene" title="Summer">☀️</button>
+        <button type="button" data-season="night" aria-pressed="false" aria-label="Night scene" title="Night">🌙</button>
+      </div>
       </div>
 
       <div class="scene" aria-hidden="true">
@@ -238,6 +244,44 @@
       var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { play(); seen.disconnect(); } }); }, { threshold: .6 });
       seen.observe(box);
       box.querySelector('.mama').addEventListener('click', play);
+    })();
+    // hero scenes: the default is the current look; pick winter, summer or night to change only the hero
+    (function () {
+      var hero = document.getElementById('hero'), fx = document.getElementById('fx'); if (!hero) return;
+      var btns = hero.querySelectorAll('.seasons button'), reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var saved = null; try { saved = localStorage.getItem('apkidsScene'); } catch (e) {}
+      function paint(season) {
+        ['winter', 'night'].forEach(function (t) { hero.classList.remove('theme-' + t); });
+        if (season === 'winter' || season === 'night') hero.classList.add('theme-' + season);
+        btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.season === season)); });
+        fx.innerHTML = '';
+        if (reduce) return;
+        if (season === 'winter') snow(); else if (season === 'night') stars();
+      }
+      function bits(n, make) { for (var i = 0; i < n; i++) fx.appendChild(make(i)); }
+      function snow() {
+        bits(34, function () {
+          var f = document.createElement('i'); f.className = 'flake';
+          var s = 6 + Math.random() * 10;
+          f.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + s + 'px;height:' + s + 'px;animation-duration:' + (7 + Math.random() * 9) + 's;animation-delay:-' + (Math.random() * 12) + 's;--sway:' + (Math.random() * 60 - 30) + 'px';
+          return f;
+        });
+      }
+      function stars() {
+        bits(38, function () {
+          var t = document.createElement('i'); t.className = 'twinkle';
+          t.style.cssText = 'left:' + (Math.random() * 100) + '%;top:' + (Math.random() * 62) + '%;animation-delay:-' + (Math.random() * 3) + 's;animation-duration:' + (2 + Math.random() * 2.5) + 's;transform:scale(' + (0.6 + Math.random() * 0.9) + ')';
+          return t;
+        });
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var on = b.getAttribute('aria-pressed') === 'true' ? 'summer' : b.dataset.season;
+          try { localStorage.setItem('apkidsScene', on); } catch (e) {}
+          paint(on);
+        });
+      });
+      paint(saved === 'winter' || saved === 'night' ? saved : 'summer');
     })();
     // the headline types itself out, like a typewriter
     (function () {
