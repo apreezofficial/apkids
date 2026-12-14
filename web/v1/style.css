@@ -235,3 +235,27 @@ dialog#shots::backdrop { background: rgba(61,20,6,.55); backdrop-filter: blur(5p
 }
 @media (prefers-reduced-motion: reduce) { .drips { display: none; } }
 
+
+/* ---------- hero scenes: winter and night (summer is the default look) ---------- */
+.seasons { position: absolute; top: 116px; right: 24px; z-index: 6; display: flex; gap: 6px; background: rgba(255,255,255,.9); padding: 6px; border-radius: 999px; box-shadow: 0 6px 16px rgba(13,47,33,.12); }
+.seasons button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; font-size: 18px; cursor: pointer; transition: background .2s ease, transform .15s ease; }
+.seasons button:hover { transform: scale(1.08); }
+.seasons button[aria-pressed="true"] { background: var(--ink); box-shadow: 0 3px 0 #082014; }
+.seasons button:focus-visible { outline: 3px solid #3a5bff; outline-offset: 2px; }
+.fx { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.flake { position: absolute; top: -20px; display: block; border-radius: 50%; background: #fff; box-shadow: 0 0 8px rgba(255,255,255,.8); animation: fall linear infinite; }
+@keyframes fall { to { transform: translate(var(--sway, 0px), 110vh); } }
+.twinkle { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 2px rgba(255,255,255,.7); animation: twinkle ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity: .15; } }
+.hero { transition: background .6s ease; }
+.hero.theme-winter { background: linear-gradient(180deg, #cfe9f6 0%, #eef8fc 55%, #ffffff 72%); }
+.hero.theme-winter .hero-copy h1 { color: #0f3f5c; }
+.hero.theme-winter .hero-copy .sub { color: #2b5b74; }
+.hero.theme-night { background: linear-gradient(180deg, #0b1a3a 0%, #1a2f63 52%, #2a3f73 70%); }
+.hero.theme-night h1 { color: #f4f7ff; }
+.hero.theme-night h1 .hl { color: #0b1a3a; }
+.hero.theme-night .sub { color: #cfd9f5; }
+.hero.theme-night .cloud, .hero.theme-winter .cloud { opacity: .25; }
+.hero.theme-winter .cloud { opacity: .85; }
+.hero.theme-night .scene svg, .hero.theme-winter .scene svg { filter: saturate(.7); }
+@media (prefers-reduced-motion: reduce) { .flake, .twinkle { animation: none; } .hero { transition: none; } }
