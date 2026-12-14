@@ -237,7 +237,7 @@ dialog#shots::backdrop { background: rgba(61,20,6,.55); backdrop-filter: blur(5p
 
 
 /* ---------- hero scenes: winter and night (summer is the default look) ---------- */
-.seasons { position: absolute; top: 116px; right: 24px; z-index: 6; display: flex; gap: 6px; background: rgba(255,255,255,.9); padding: 6px; border-radius: 999px; box-shadow: 0 6px 16px rgba(13,47,33,.12); }
+.seasons { position: relative; z-index: 6; margin: 22px auto 0; width: fit-content; display: flex; gap: 6px; background: rgba(255,255,255,.9); padding: 6px; border-radius: 999px; box-shadow: 0 6px 16px rgba(13,47,33,.12); }
 .seasons button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; font-size: 18px; cursor: pointer; transition: background .2s ease, transform .15s ease; }
 .seasons button:hover { transform: scale(1.08); }
 .seasons button[aria-pressed="true"] { background: var(--ink); box-shadow: 0 3px 0 #082014; }
