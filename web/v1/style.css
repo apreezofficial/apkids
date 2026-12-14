@@ -276,3 +276,9 @@ dialog#shots::backdrop { background: rgba(61,20,6,.55); backdrop-filter: blur(5p
 .hero.theme-night .seasons button { color: #f4f7ff; }
 @media (max-width: 520px) { .seasons button .lbl { display: none; } .seasons button { padding: 12px 14px; } }
 @media (prefers-reduced-motion: reduce) { .knob, .knob.squish, .seasons button .ico { transition: none; animation: none; } }
+
+/* ---------- footer credit in a typewriter face ---------- */
+.legal .credit { font-family: "Courier New", Courier, "Liberation Mono", monospace; font-weight: 700; letter-spacing: .04em; color: var(--ink); }
+.legal .credit a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-style: dotted; }
+.legal .credit a:hover { color: #b8430f; }
+
