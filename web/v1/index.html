@@ -95,15 +95,30 @@
             </div>
           </div>
           <div class="art" aria-hidden="true">
-            <svg viewBox="0 0 560 500" preserveAspectRatio="xMidYMid slice">
-              <ellipse cx="280" cy="392" rx="200" ry="24" fill="#8a7a5e" opacity=".22"/>
-              <g class="bob" style="--r:-2deg"><use href="#lamb" x="140" y="70" width="280" height="262"/></g>
-              <g style="color:#ff8d72"><use href="#key" x="90" y="330" width="86" height="94"/><text x="133" y="388" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="46" fill="#0d2f21">A</text></g>
-              <g style="color:#ffd24a"><use href="#key" x="190" y="340" width="86" height="94"/><text x="233" y="398" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="46" fill="#0d2f21">S</text></g>
-              <g style="color:#c9ea3a"><use href="#key" x="290" y="340" width="86" height="94"/><text x="333" y="398" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="46" fill="#0d2f21">D</text></g>
-              <g style="color:#6cbff0"><use href="#key" x="390" y="330" width="86" height="94"/><text x="433" y="388" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="46" fill="#0d2f21">F</text></g>
-              <g class="bob b2" style="--r:6deg;color:#b79cf5"><use href="#candy" x="60" y="110" width="110" height="60"/></g>
-              <g class="bob b3" style="--r:-6deg;color:#ff8fc6"><use href="#candy" x="414" y="130" width="100" height="54"/></g>
+            <svg viewBox="0 0 560 520">
+              <defs>
+                <clipPath id="blobClip"><path id="blobPath" d="M70 150 Q58 62 190 50 Q330 22 432 62 Q522 102 506 232 Q532 362 440 442 Q330 502 190 472 Q60 442 54 322 Q38 232 70 150Z"/></clipPath>
+                <linearGradient id="blobSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0f4"/><stop offset="1" stop-color="#d8f4ff"/></linearGradient>
+              </defs>
+              <g clip-path="url(#blobClip)">
+                <rect width="560" height="520" fill="url(#blobSky)"/>
+                <circle cx="430" cy="130" r="42" fill="#ffd24a"/><circle cx="430" cy="130" r="42" fill="url(#clayShine)"/>
+                <g fill="#fff" opacity=".85"><ellipse cx="130" cy="120" rx="54" ry="18"/><ellipse cx="160" cy="106" rx="34" ry="20"/><ellipse cx="350" cy="86" rx="42" ry="14"/></g>
+                <path d="M0 360 Q150 280 300 340 T560 320 V520 H0Z" fill="url(#hillA)" filter="url(#clayGrain)"/>
+                <path d="M0 430 Q200 370 380 420 T560 410 V520 H0Z" fill="url(#hillC)" filter="url(#clayGrain)"/>
+                <use href="#pine" x="56" y="270" width="64" height="116"/><use href="#pine" x="440" y="262" width="60" height="110"/>
+                <g class="bob b3" style="--r:-2deg"><use href="#lamb" x="150" y="150" width="260" height="244"/></g>
+              </g>
+              <use href="#blobPath" fill="none" stroke="#fff" stroke-width="16" stroke-linejoin="round"/>
+              <path d="M70 150 Q58 62 190 50 Q330 22 432 62 Q522 102 506 232 Q532 362 440 442 Q330 502 190 472 Q60 442 54 322 Q38 232 70 150Z" fill="none" stroke="#3d1406" stroke-opacity=".08" stroke-width="2"/>
+              <g style="color:#ff8d72"><use href="#key" x="96" y="396" width="82" height="90"/><text x="137" y="452" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="44" fill="#0d2f21">A</text></g>
+              <g style="color:#ffd24a"><use href="#key" x="188" y="410" width="82" height="90"/><text x="229" y="466" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="44" fill="#0d2f21">S</text></g>
+              <g style="color:#c9ea3a"><use href="#key" x="280" y="410" width="82" height="90"/><text x="321" y="466" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="44" fill="#0d2f21">D</text></g>
+              <g style="color:#6cbff0"><use href="#key" x="372" y="396" width="82" height="90"/><text x="413" y="452" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="44" fill="#0d2f21">F</text></g>
+              <g class="bob b2" style="--r:8deg;color:#b79cf5"><use href="#candy" x="8" y="96" width="118" height="64"/></g>
+              <g class="bob b4" style="--r:-8deg;color:#ff8fc6"><use href="#candy" x="450" y="170" width="108" height="58"/></g>
+              <g class="bob" style="--r:6deg;color:#ffd24a"><use href="#candy" x="470" y="400" width="84" height="46"/></g>
+              <g fill="#ffd24a"><path d="M522 70 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5Z"/><path d="M40 300 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4Z" fill="#ff8d72"/></g>
             </svg>
           </div>
         </div>
