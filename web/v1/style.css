@@ -259,3 +259,9 @@ dialog#shots::backdrop { background: rgba(61,20,6,.55); backdrop-filter: blur(5p
 .hero.theme-winter .cloud { opacity: .85; }
 .hero.theme-night .scene svg, .hero.theme-winter .scene svg { filter: saturate(.7); }
 @media (prefers-reduced-motion: reduce) { .flake, .twinkle { animation: none; } .hero { transition: none; } }
+.hero.theme-night h1 .w, .hero.theme-night h1 .c, .hero.theme-night h1 .sp { color: #f4f7ff; }
+.hero.theme-night h1 .hl .c, .hero.theme-night h1 .hl .w, .hero.theme-night h1 .hl .sp { color: #0b1a3a; }
+.hero.theme-night .btn.line { color: #f4f7ff; border-color: #f4f7ff; }
+.hero.theme-night .seasons { background: rgba(255,255,255,.16); }
+.hero.theme-night .seasons button { color: #fff; }
+.hero.theme-night .seasons button[aria-pressed="true"] { background: #f4f7ff; color: #0b1a3a; }
