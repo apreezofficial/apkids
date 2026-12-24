@@ -18,7 +18,8 @@
   <meta name="description" content="A little collection of kids' apps, built one at a time. The first one is Dirty Type.">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpolygon points=%2220.00%2C6.00 24.35%2C15.01 34.27%2C16.36 27.04%2C23.29 28.82%2C33.14 20.00%2C28.40 11.18%2C33.14 12.96%2C23.29 5.73%2C16.36 15.65%2C15.01%22 fill=%22%23ffd24a%22 stroke=%22%23ffd24a%22 stroke-width=%226%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2216%22 cy=%2220%22 r=%222%22 fill=%22%233d1406%22/%3E%3Ccircle cx=%2224%22 cy=%2220%22 r=%222%22 fill=%22%233d1406%22/%3E%3Cpath d=%22M15.2 24.4 Q20 29 24.8 24.4%22 fill=%22none%22 stroke=%22%233d1406%22 stroke-width=%222.2%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="kids.css?v=4">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -27,8 +28,8 @@
       <symbol id="funnel" viewBox="0 0 120 110"><ellipse cx="60" cy="104" rx="30" ry="5" fill="#0c3b2a" opacity=".22"/><rect x="48" y="72" width="24" height="30" rx="8" fill="#e3a812"/><rect x="48" y="72" width="24" height="30" rx="8" fill="url(#clayShine)"/><path d="M6 24 H114 L76 76 H44Z" fill="#e3a812"/><path d="M6 20 H114 L76 72 H44Z" fill="#ffd24a"/><path d="M6 20 H114 L76 72 H44Z" fill="url(#clayShine)"/><ellipse cx="60" cy="20" rx="54" ry="14" fill="#ffe58a"/><ellipse cx="60" cy="22" rx="44" ry="9" fill="#b9820c"/><rect x="40" y="52" width="40" height="9" rx="4.500" fill="#ff8d72" transform="rotate(0)" opacity=".9"/><ellipse cx="30" cy="40" rx="7" ry="3" fill="#fff" opacity=".45" transform="rotate(32 30 40)"/></symbol>
       <filter id="clayGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .1  0 0 0 0 .25  0 0 0 0 .15  0 0 0 .9 -.25" result="speck"/><feComposite in="speck" in2="SourceAlpha" operator="in" result="clip"/><feBlend in="SourceGraphic" in2="clip" mode="multiply"/></filter>
       <radialGradient id="clayShine" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></radialGradient>
-      <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58b67a"/><stop offset="1" stop-color="#2f8a58"/></linearGradient>
-      <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9f68"/><stop offset="1" stop-color="#1f7048"/></linearGradient>
+      <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9be06f"/><stop offset="1" stop-color="#6cc95c"/></linearGradient>
+      <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86d968"/><stop offset="1" stop-color="#5cbd55"/></linearGradient>
       <linearGradient id="hillC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c8a58"/><stop offset="1" stop-color="#14583a"/></linearGradient>
       <linearGradient id="pineG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f9a86"/><stop offset="1" stop-color="#1f6659"/></linearGradient>
       <!-- a clay pine tree -->
@@ -49,11 +50,9 @@
     </a>
     <nav aria-label="Main"><ul>
       <li><a href="apps.html">Apps</a></li>
-      <li><a href="apps.html">All apps</a></li>
-      <li><a href="#about">About</a></li>
+      <li><a href="#about">Balls</a></li>
     </ul></nav>
-    <a class="hide-s btn line small" href="https://github.com/apreezofficial/apkids">GitHub</a>
-    <a class="btn black small" href="https://github.com/apreezofficial/dirty-type">Play Dirty Type</a>
+    <a class="btn black small" href="#apps">Dirty Type</a>
   </header>
 
   <main id="top">
@@ -63,10 +62,6 @@
       <div class="drips" id="drips" aria-hidden="true"></div>
       <div class="hero-copy">
         <h1 id="hero-title"><span class="hl">not the ap that code</span> but the ap that was once a kid</h1>
-        <div class="ctas">
-          <a class="btn black" href="https://github.com/apreezofficial/dirty-type">Meet Dirty Type →</a>
-          <a class="btn line" href="apps.html">All apps</a>
-        </div>
         <div class="seasons" role="group" aria-label="Hero scene" data-pos="1">
           <i class="knob" aria-hidden="true"><b></b></i>
           <button type="button" data-season="winter" aria-pressed="false" aria-label="Winter scene"><span class="ico">❄️</span><span class="lbl">Winter</span></button>
@@ -75,31 +70,24 @@
         </div>
       </div>
 
-      <div class="scene" aria-hidden="true">
-        <svg viewBox="0 150 1440 410" preserveAspectRatio="xMidYMax slice">
-          <!-- far hills -->
-          <path d="M0 330 Q220 190 470 280 T960 250 T1440 300 V560 H0Z" fill="url(#hillA)" filter="url(#clayGrain)"/>
-          <use href="#pine" x="120" y="205" width="56" height="102"/><use href="#pine" x="178" y="228" width="40" height="74"/><use href="#pine" x="1290" y="212" width="54" height="98"/><use href="#pine" x="1236" y="238" width="38" height="70"/><use href="#pine" x="612" y="196" width="40" height="72"/>
-          <!-- mid hills -->
-          <path d="M0 400 Q280 300 560 380 T1100 350 T1440 390 V560 H0Z" fill="url(#hillB)" filter="url(#clayGrain)"/>
-          <use href="#pine" x="70" y="296" width="70" height="128"/><use href="#pine" x="1330" y="300" width="72" height="130"/><use href="#pine" x="960" y="290" width="46" height="84"/>
-          <!-- front hill -->
-          <path d="M0 470 Q360 400 720 450 T1440 440 V560 H0Z" fill="url(#hillC)" filter="url(#clayGrain)"/>
-
-          <!-- the toys -->
-<g class="tkey"><g class="bob b2" style="--r:-3deg"><use href="#key" x="330" y="236" width="104" height="112" style="color:#ff8d72"/><text x="382" y="306" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="60" fill="#0d2f21">T</text></g></g>
-<g class="tkey"><g class="bob b3" style="--r:3deg"><use href="#key" x="452" y="190" width="104" height="112" style="color:#c9ea3a"/><text x="504" y="260" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="60" fill="#0d2f21">Y</text></g></g>
-<g class="tkey"><g class="bob b4" style="--r:-2deg"><use href="#key" x="574" y="244" width="104" height="112" style="color:#6cbff0"/><text x="626" y="314" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="60" fill="#0d2f21">P</text></g></g>
-<g class="tkey"><g class="bob" style="--r:2deg"><use href="#key" x="696" y="198" width="104" height="112" style="color:#ffd24a"/><text x="748" y="268" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="60" fill="#0d2f21">E</text></g></g>
-
-<g class="tkey lamb woolly"><g class="bob b3" style="--r:-5deg"><use href="#lamb" x="868" y="300" width="150" height="140"/><ellipse class="mouth" cx="943" cy="401" rx="6.500" ry="5" fill="#7a2a3a"/></g></g>
-          <g class="bob b2" style="--r:4deg; color:#ff8d72"><use href="#candy" x="1080" y="290" width="120" height="64"/></g>
-          <g class="bob" style="--r:-4deg; color:#b79cf5"><use href="#candy" x="190" y="332" width="104" height="56"/></g>
-          <g class="bob b4" style="--r:5deg; color:#6cbff0"><use href="#candy" x="1170" y="400" width="86" height="46"/></g>
-
-          <!-- the ball funnel -->
-          <use href="#funnel" x="556" y="352" width="112" height="103"/>
+      <div class="scene">
+        <svg class="land" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <g fill="none" stroke-width="31" opacity=".6"><circle cx="720" cy="520" r="620" stroke="#ff8d72"/><circle cx="720" cy="520" r="590" stroke="#ffd24a"/><circle cx="720" cy="520" r="560" stroke="#c9ea3a"/><circle cx="720" cy="520" r="530" stroke="#6cbff0"/><circle cx="720" cy="520" r="500" stroke="#b79cf5"/></g>
+          <g transform="translate(180 110)"><g class="face-sun" fill="#ffd24a"><rect x="-6" y="-88" width="12" height="26" rx="6" transform="rotate(0)"/><rect x="-6" y="-88" width="12" height="26" rx="6" transform="rotate(30)"/><rect x="-6" y="-88" width="12" height="26" rx="6" transform="rotate(60)"/><rect x="-6" y="-88" width="12" height="26" rx="6" transform="rotate(90)"/><rect x="-6" y="-88" width="12" height="26" rx="6" transform="rotate(120)"/><rect x="-6" y="-88" width="12" height="26" rx="6" transform="rotate(150)"/><rect x="-6" y="-88" width="12" height="26" rx="6" transform="rotate(180)"/><rect x="-6" y="-88" width="12" height="26" rx="6" transform="rotate(210)"/><rect x="-6" y="-88" width="12" height="26" rx="6" transform="rotate(240)"/><rect x="-6" y="-88" width="12" height="26" rx="6" transform="rotate(270)"/><rect x="-6" y="-88" width="12" height="26" rx="6" transform="rotate(300)"/><rect x="-6" y="-88" width="12" height="26" rx="6" transform="rotate(330)"/></g><circle class="disc" r="56" fill="#ffd24a"/><g fill="#0d2f21"><circle cx="-18" cy="-8" r="6"/><circle cx="18" cy="-8" r="6"/></g><g fill="#ff8d72"><circle cx="-32" cy="8" r="8"/><circle cx="32" cy="8" r="8"/></g><path d="M-15 9 Q0 27 15 9" fill="none" stroke="#0d2f21" stroke-width="5" stroke-linecap="round"/></g>
+          <ellipse class="grass back" cx="330" cy="560" rx="700" ry="250" fill="#86d968"/><ellipse class="grass mid" cx="1180" cy="570" rx="680" ry="235" fill="#74cc5e"/>
+          <ellipse class="grass" cx="720" cy="700" rx="1100" ry="290" fill="#aee571"/>
+          <g class="flowers"><g transform="translate(70 452)"><circle cx="11.0" cy="0.0" r="9" fill="#ff8d72"/><circle cx="3.4" cy="10.5" r="9" fill="#ff8d72"/><circle cx="-8.9" cy="6.5" r="9" fill="#ff8d72"/><circle cx="-8.9" cy="-6.5" r="9" fill="#ff8d72"/><circle cx="3.4" cy="-10.5" r="9" fill="#ff8d72"/><circle r="7" fill="#ffd24a"/></g><g transform="translate(210 476)"><circle cx="11.0" cy="0.0" r="9" fill="#fff"/><circle cx="3.4" cy="10.5" r="9" fill="#fff"/><circle cx="-8.9" cy="6.5" r="9" fill="#fff"/><circle cx="-8.9" cy="-6.5" r="9" fill="#fff"/><circle cx="3.4" cy="-10.5" r="9" fill="#fff"/><circle r="7" fill="#ffd24a"/></g><g transform="translate(330 440)"><circle cx="11.0" cy="0.0" r="9" fill="#b79cf5"/><circle cx="3.4" cy="10.5" r="9" fill="#b79cf5"/><circle cx="-8.9" cy="6.5" r="9" fill="#b79cf5"/><circle cx="-8.9" cy="-6.5" r="9" fill="#b79cf5"/><circle cx="3.4" cy="-10.5" r="9" fill="#b79cf5"/><circle r="7" fill="#ffd24a"/></g><g transform="translate(1080 446)"><circle cx="11.0" cy="0.0" r="9" fill="#fff"/><circle cx="3.4" cy="10.5" r="9" fill="#fff"/><circle cx="-8.9" cy="6.5" r="9" fill="#fff"/><circle cx="-8.9" cy="-6.5" r="9" fill="#fff"/><circle cx="3.4" cy="-10.5" r="9" fill="#fff"/><circle r="7" fill="#ffd24a"/></g><g transform="translate(1210 476)"><circle cx="11.0" cy="0.0" r="9" fill="#ff8fc6"/><circle cx="3.4" cy="10.5" r="9" fill="#ff8fc6"/><circle cx="-8.9" cy="6.5" r="9" fill="#ff8fc6"/><circle cx="-8.9" cy="-6.5" r="9" fill="#ff8fc6"/><circle cx="3.4" cy="-10.5" r="9" fill="#ff8fc6"/><circle r="7" fill="#ffd24a"/></g><g transform="translate(1370 446)"><circle cx="11.0" cy="0.0" r="9" fill="#ffd24a"/><circle cx="3.4" cy="10.5" r="9" fill="#ffd24a"/><circle cx="-8.9" cy="6.5" r="9" fill="#ffd24a"/><circle cx="-8.9" cy="-6.5" r="9" fill="#ffd24a"/><circle cx="3.4" cy="-10.5" r="9" fill="#ffd24a"/><circle r="7" fill="#fff"/></g></g>
         </svg>
+        <div class="feed" id="feed">
+          <div class="feed-top">
+            <button class="eater" id="eater" type="button" aria-label="Woolly. Press to hear the letter again">
+              <svg viewBox="0 0 160 150" aria-hidden="true"><use href="#lamb"/><ellipse class="gob" cx="80" cy="101" rx="7" ry="6" fill="#7a2a3a"/></svg>
+            </button>
+            <div class="ask" id="ask"><span id="askText" role="status">Feed me</span><b id="askKey" aria-hidden="true">A</b><button class="hush" id="hush" type="button"></button></div>
+          </div>
+          <div class="pads" id="pads" role="group" aria-label="Letter keys"><button class="pad" type="button">A</button><button class="pad" type="button">B</button><button class="pad" type="button">C</button><button class="pad" type="button">D</button></div>
+          <div class="tummy" id="tummy" aria-hidden="true"><svg viewBox="0 0 150 80" data-c="#ff6b6b"><use href="#candy"/></svg><svg viewBox="0 0 150 80" data-c="#ffb01f"><use href="#candy"/></svg><svg viewBox="0 0 150 80" data-c="#8fcf1f"><use href="#candy"/></svg><svg viewBox="0 0 150 80" data-c="#4fb4f0"><use href="#candy"/></svg><svg viewBox="0 0 150 80" data-c="#a884f5"><use href="#candy"/></svg><svg viewBox="0 0 150 80" data-c="#ff7dbb"><use href="#candy"/></svg><svg viewBox="0 0 150 80" data-c="#ff8d3f"><use href="#candy"/></svg><svg viewBox="0 0 150 80" data-c="#2fc296"><use href="#candy"/></svg></div>
+        </div>
       </div>
     </section>
 
@@ -110,20 +98,20 @@
           <div class="copy">
             <span class="candytag">TYPING</span>
             <h2 id="t-dirty">Learn to type with <span>candies and games</span></h2>
-            <p>Meet Woolly the lamb. Type, play and collect candies!</p>
+            <p>Type. Play. Get candies!</p>
             <button class="sr" id="woollyBtn" type="button">Hear Woolly say hi</button>
             <div class="spit" id="spit">
               <button class="mama" type="button" aria-label="Candies. Press me!">
-                <svg viewBox="0 0 150 80" width="170" height="91" aria-hidden="true"><use href="#candy" style="color:#b8430f"/></svg>
+                <svg viewBox="0 0 150 80" width="170" height="91" aria-hidden="true"><use href="#candy" style="color:#7a3cf0"/></svg>
                 <span>Candies</span>
               </button>
-              <span class="out o1"><b>🎮</b> 2 games</span>
+              <span class="out o1"><b>🎮</b> Games</span>
               <span class="out o2"><b>🏅</b> Stickers</span>
               <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i>
             </div>
             <div class="row">
-              <a class="btn accent" href="https://github.com/apreezofficial/dirty-type">Get Dirty Type →</a>
-              <button class="btn white" type="button" id="shotsBtn" aria-haspopup="dialog">See the screenshots</button>
+              <a class="btn accent" href="https://github.com/apreezofficial/dirty-type">Get it!</a>
+              <button class="btn white" type="button" id="shotsBtn" aria-haspopup="dialog">See pictures</button>
             </div>
           </div>
           <div class="art" aria-hidden="true">
@@ -164,12 +152,8 @@
 
   <section class="closing" id="about" aria-labelledby="t-close">
     <div class="reveal">
-      <h2 id="t-close">Turn little ideas into <span>big adventures</span></h2>
-      <p>More fun apps are on the way.</p>
-      <div class="row">
-        <a class="btn black" href="https://github.com/apreezofficial/dirty-type">Meet Dirty Type →</a>
-        <button class="btn line" type="button" id="ballsBtn">Bounce the balls 🎈</button>
-      </div>
+      <h2 id="t-close">Bouncy balls!</h2>
+      <div class="row"><button class="btn accent" type="button" id="ballsBtn">Boing!</button></div>
     </div>
     <div class="pit" aria-hidden="true">
       <svg class="hills" viewBox="0 0 1440 560" preserveAspectRatio="none">
@@ -286,6 +270,91 @@
         });
       });
       paint(saved === 'winter' || saved === 'night' ? saved : 'summer');
+    })();
+    // feed Woolly: she asks for a letter, you press it (keyboard or tap) and a candy flies into her mouth
+    (function () {
+      var feed = document.getElementById('feed'); if (!feed) return;
+      var eater = document.getElementById('eater'), ask = document.getElementById('ask'), txt = document.getElementById('askText'), key = document.getElementById('askKey'), hush = document.getElementById('hush');
+      var pads = [].slice.call(document.querySelectorAll('#pads .pad')), belly = [].slice.call(document.querySelectorAll('#tummy svg'));
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, speech = 'speechSynthesis' in window;
+      var want = 'A', eaten = 0, party = false, audio = null, muted = false;
+      try { muted = localStorage.getItem('apkidsMute') === '1'; } catch (e) {}
+      function paintHush() { hush.textContent = muted ? '🔇' : '🔊'; hush.setAttribute('aria-label', muted ? 'Turn sound on' : 'Turn sound off'); }
+      function say(t) {
+        if (muted || !speech) return;
+        if (speechSynthesis.speaking) speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.pitch = 1.7; u.rate = 1.05;
+        setTimeout(function () { speechSynthesis.speak(u); }, 0);
+      }
+      function beep(from, to, len) {
+        if (muted) return;
+        try {
+          audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === 'suspended') audio.resume();
+          var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+          o.type = 'triangle'; o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + len);
+          g.gain.setValueAtTime(.16, t); g.gain.exponentialRampToValueAtTime(.001, t + len);
+          o.connect(g).connect(audio.destination); o.start(t); o.stop(t + len);
+        } catch (e) {}
+      }
+      function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+      function next() {
+        var all = shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(function (l) { return l !== want; }));
+        want = all[0];
+        var four = shuffle(all.slice(0, 4));
+        pads.forEach(function (p, i) { p.textContent = four[i]; });
+        key.textContent = want; txt.innerHTML = 'Feed me<span class="sr"> ' + want + '</span>';
+        ask.classList.remove('new'); void ask.offsetWidth; ask.classList.add('new');
+      }
+      function pulse(cls, ms) { eater.classList.remove(cls); void eater.offsetWidth; eater.classList.add(cls); setTimeout(function () { eater.classList.remove(cls); }, ms); }
+      function throwCandy(from, color, done) {
+        if (reduce) { done(); return; }
+        var a = from.getBoundingClientRect(), g = eater.querySelector('.gob').getBoundingClientRect(), c = document.createElement('span');
+        var x = a.left + a.width / 2, y = a.top + a.height / 2, dx = g.left + g.width / 2 - x, dy = g.top + g.height / 2 - y;
+        c.setAttribute('aria-hidden', 'true');
+        c.style.cssText = 'position:fixed;left:' + x + 'px;top:' + y + 'px;z-index:50;pointer-events:none;color:' + color;
+        c.innerHTML = '<svg viewBox="0 0 150 80" width="96" height="51"><use href="#candy"/></svg>';
+        document.body.appendChild(c); eater.classList.add('open');
+        var n = c.animate([
+          { transform: 'translate(-50%,-50%) scale(.5)' },
+          { transform: 'translate(calc(-50% + ' + dx * .5 + 'px), calc(-50% + ' + (Math.min(dy, 0) - 90) + 'px)) scale(1.25) rotate(260deg)', offset: .55 },
+          { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(.2) rotate(540deg)' }
+        ], { duration: 520, easing: 'ease-in-out' });
+        n.onfinish = function () { c.remove(); eater.classList.remove('open'); done(); };
+      }
+      function rain() {
+        if (reduce) return;
+        for (var i = 0; i < 46; i++) (function (i) {
+          var c = document.createElement('span'), s = 34 + Math.random() * 44; c.setAttribute('aria-hidden', 'true');
+          c.style.cssText = 'position:fixed;top:-70px;left:' + Math.random() * 100 + '%;z-index:50;pointer-events:none;color:' + belly[i % belly.length].dataset.c;
+          c.innerHTML = '<svg viewBox="0 0 150 80" width="' + s + '"><use href="#candy"/></svg>'; document.body.appendChild(c);
+          c.animate([{ transform: 'none' }, { transform: 'translate(' + (Math.random() * 160 - 80) + 'px, ' + (innerHeight + 160) + 'px) rotate(' + (Math.random() * 900 - 450) + 'deg)' }],
+            { duration: 1700 + Math.random() * 1500, delay: Math.random() * 900, easing: 'cubic-bezier(.4,0,.8,.7)', fill: 'both' }).onfinish = function () { c.remove(); };
+        })(i);
+      }
+      function press(letter, pad) {
+        if (party) return;
+        if (letter !== want) { beep(220, 130, .2); pulse('nope', 400); return; }
+        var color = belly[eaten].dataset.c, slot = belly[eaten]; eaten++;
+        var full = eaten === belly.length; if (full) party = true;
+        beep(420, 880, .16);
+        throwCandy(pad || document.getElementById('pads'), color, function () {
+          slot.style.color = color; slot.classList.add('on'); beep(700, 1250, .14); pulse('yum', 450);
+        });
+        if (!full) { next(); say('Yum! ' + want.toLowerCase()); return; }
+        key.textContent = '🎉'; txt.textContent = 'Yummy!'; say('Yummy! You did it!'); setTimeout(rain, reduce ? 0 : 450);
+        setTimeout(function () { eaten = 0; party = false; belly.forEach(function (b) { b.classList.remove('on'); b.style.color = ''; }); next(); }, 4200);
+      }
+      pads.forEach(function (p) { p.addEventListener('click', function () { press(p.textContent, p); }); });
+      eater.addEventListener('click', function () { pulse('yum', 450); say(party ? 'Yummy!' : 'Feed me ' + want.toLowerCase()); });
+      hush.addEventListener('click', function () { muted = !muted; try { localStorage.setItem('apkidsMute', muted ? '1' : '0'); } catch (e) {} if (muted && speech) speechSynthesis.cancel(); paintHush(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || !/^[a-z]$/i.test(e.key) || document.querySelector('dialog[open]')) return;
+        var r = feed.getBoundingClientRect(); if (r.bottom < 80 || r.top > innerHeight) return;
+        var l = e.key.toUpperCase(), p = pads.filter(function (q) { return q.textContent === l; })[0];
+        if (p) { p.classList.add('down'); setTimeout(function () { p.classList.remove('down'); }, 130); }
+        press(l, p);
+      });
+      paintHush(); next();
     })();
     // the headline types itself out, like a typewriter
     (function () {
